@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zord-browser.github.io/sitemap.xml

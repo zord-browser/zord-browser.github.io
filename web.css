@@ -1,0 +1,33 @@
+/* What the website adds to the app's own styles. */
+button,a,label:has(input){cursor:pointer}
+html{-webkit-text-size-adjust:100%}
+body.newtab{min-height:100svh}
+#z{min-height:100svh;padding-bottom:max(var(--edge),env(safe-area-inset-bottom));grid-template-columns:auto auto 1fr}
+#s,#mid,#dial{grid-column:1/-1}#s{padding-inline-end:clamp(4px,1vw,12px)}
+/* A Z never mirrors, so its cut corners stay where they are in both reading directions. */
+#cog{width:48px;height:48px;display:grid;place-items:center;color:var(--muted);flex:none}#cog:hover{color:var(--accent)}
+#chat{grid-column:1;text-decoration:none;text-align:start;font-size:14px;line-height:1.35}
+#get{grid-column:2;grid-row:3;align-self:stretch;margin:0 10px 10px;display:flex;align-items:center;gap:12px;padding:10px 22px 10px 18px;background:var(--field);color:var(--frameInk);text-decoration:none;border-radius:18px 0;corner-shape:bevel;font-size:14px;line-height:1.35}#get b{display:block;font:600 17px Chakra,Readex,sans-serif}#get small{opacity:.86;font-size:13px}#get:hover{filter:brightness(1.12)}#get:focus-visible,#chat:focus-visible,#mute:focus-visible{outline-color:var(--frameInk)}
+#mute{grid-column:3}.d{color:inherit;text-decoration:none}
+#hello{left:auto;right:auto;inset-inline-start:0}
+[dir=rtl] #hello span{line-height:1.6}[dir=rtl] #hello b{direction:rtl}
+[dir=rtl] #sugs{text-align:right}#sugs b{unicode-bidi:plaintext}
+#chat b,#get b{white-space:nowrap}
+@media(max-width:640px){#chat small,#get small{display:none}#chat{padding:7px 18px 7px 8px;gap:10px}#chat img{width:38px;height:38px}#get{padding:7px 14px 7px 12px;gap:9px}#chat b,#get b{font-size:16px}}
+@media(max-width:380px){#get>span:first-child{display:none}}
+@media(max-width:350px){#chat{padding-inline:8px 12px}#get{margin-inline:6px}}
+#set{width:min(620px,94vw);max-height:min(860px,92svh);overflow:auto;padding:0 26px 28px;overscroll-behavior:contain}
+#set header{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--raised);padding:18px 0 12px}#set h2{margin:0}
+#set fieldset{border:0;margin:20px 0 0;padding:0;min-width:0}#set legend{font-weight:600;padding:0;margin-bottom:9px}
+.picks{display:flex;flex-wrap:wrap;gap:8px}.picks .btn,.pick span{min-height:44px;display:inline-flex;align-items:center}
+.pick{position:relative}.pick input,.swatch input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}.pick span{padding:8px 16px;border-radius:0 11px;corner-shape:bevel;font-weight:500;box-shadow:inset 0 0 0 1.5px var(--line)}
+.pick:hover span{background:color-mix(in srgb,var(--ink) 7%,transparent)}.pick input:checked+span{background:var(--accent);color:var(--accentInk);box-shadow:none}.pick:has(:focus-visible) span{outline:2px solid var(--accent);outline-offset:2px}
+.looks{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}.swatch{position:relative;display:grid;justify-items:center;gap:7px;padding:16px 6px 11px;font-weight:600;font-size:14px;border-radius:14px 0;corner-shape:bevel;text-align:center}
+.swatch:has(:checked){outline:3px solid var(--accent);outline-offset:2px}.swatch:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:48px;margin-top:12px;font-weight:600}.line small{display:block;font-weight:400;color:var(--muted);font-size:13.5px;line-height:1.5}.line>input:not(.switch){flex:0 1 230px;min-width:120px}.line .field{margin:0;min-height:44px;width:auto}input[type=range]{accent-color:var(--accent);min-height:32px}
+[dir=rtl] .switch:checked::after{transform:translateX(17px)}.switch{direction:ltr}
+#set>p{color:var(--muted);margin:24px 0 12px}#bad{margin:8px 0 0!important;font-weight:600;color:var(--ink)!important}.wide.btn{width:100%;min-height:48px;margin-top:8px}
+@media(max-width:520px){#set{width:100vw;max-width:none;max-height:none;height:100dvh;border-radius:0;margin:0;padding-inline:18px}.line>input:not(.switch){flex-basis:150px}#edit .field{min-height:46px;font-size:16px}}
+/* Search page: Brave's index cannot be reached from a website. */
+label[for=bk],#bk,#bk+p{display:none!important}
+#more-app{color:var(--muted);font-size:14px;margin:18px 0 0;max-width:62ch}#more-app a{color:var(--accent);font-weight:500}
