@@ -53,7 +53,7 @@
     all: ['bing', 'brave', 'searx', 'marginalia', 'wiki'], images: ['openverse', 'commons'], news: ['news', 'hacker'], videos: ['video', 'dailymotion', 'peertube'],
     talk: ['talk', 'hacker', 'stack'], code: ['github', 'stack', 'mdn', 'npm'], study: ['crossref', 'arxiv', 'wiki', 'books'],
   };
-  const WEIGHT = { dailymotion: .7, peertube: .4, marginalia: .45, wiki: .5, stack: .7, hacker: .5, npm: .5, books: .5, mdn: .9 };
+  const WEIGHT = { clips: .25, dailymotion: .7, peertube: .4, marginalia: .45, wiki: .5, stack: .7, hacker: .5, npm: .5, books: .5, mdn: .9 };
   const HOSTS = ['www.bing.com', 'api.search.brave.com', 'api2.marginalia-search.com', 'api.stackexchange.com', 'hn.algolia.com', 'api.github.com', 'developer.mozilla.org', 'registry.npmjs.org', 'api.crossref.org', 'export.arxiv.org', 'openlibrary.org', 'commons.wikimedia.org', 'api.openverse.org', 'api.dailymotion.com', 'sepiasearch.org', 'api.dictionaryapi.dev', 'api.frankfurter.dev', 'geocoding-api.open-meteo.com', 'api.open-meteo.com'];
   /** The only addresses the app may fetch for the search page. */
   const allowed = (url, searx) => { let u; try { u = new URL(url); } catch { return false; } if (searx) try { const s = new URL(searx); if (u.origin === s.origin && u.pathname.endsWith('/search')) return true; } catch {} return u.protocol === 'https:' && !u.port && !u.username && (HOSTS.includes(u.hostname) || /^[a-z]{2,3}\.wikipedia\.org$/.test(u.hostname)); };
