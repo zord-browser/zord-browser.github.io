@@ -1,7 +1,7 @@
 // frame = window chrome and start page, field = the toolbar plate, surface = pages and panels.
 // plates = first hue, last hue and lightness of the parts that make up the Z.
 const THEMES = {
-  zord:       { name: 'Zord',       dark: true, frame: '#0B0A0C', frameInk: '#f4eeff', field: '#17141C', surface: '#0B0A0C', raised: '#ffffff', ink: '#F5F0F2', muted: '#A79FA6', line: '#2A2530', accent: '#E8203A', accentInk: '#ffffff', plates: [350, 0, 12] },
+  zord:       { name: 'Zord',       dark: true, frame: '#0B0A0C', frameInk: '#F5F0F2', field: '#17141C', surface: '#0B0A0C', raised: '#151218', ink: '#F5F0F2', muted: '#A79FA6', line: '#2A2530', accent: '#E8203A', accentInk: '#ffffff', plates: [350, 0, 12] },
   nightshade: { name: 'Nightshade', dark: true,  frame: '#190a38', frameInk: '#efe8ff', field: '#301860', surface: '#211046', raised: '#2f1a5e', ink: '#f2ebff', muted: '#b9a7de', line: '#4a337f', accent: '#c49bff', accentInk: '#210a4a', plates: [250, 285, 46] },
   orchid:     { name: 'Orchid',     dark: false, frame: '#7d1a9c', frameInk: '#fdedff', field: '#932eb3', surface: '#fdf4ff', raised: '#ffffff', ink: '#3a0b49', muted: '#764a83', line: '#eed2f5', accent: '#981cba', accentInk: '#ffffff', plates: [280, 325, 62] },
   plum:       { name: 'Plum',       dark: true,  frame: '#430d3b', frameInk: '#ffe9f8', field: '#641c58', surface: '#33092d', raised: '#48133f', ink: '#ffecf9', muted: '#d9a6cd', line: '#70305f', accent: '#ff9be0', accentInk: '#3d0633', plates: [290, 330, 50] },
