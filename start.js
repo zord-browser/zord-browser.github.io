@@ -1,4 +1,4 @@
-const S = zord.settings, AR = zord.lang === 'ar', CHAT = 'https://zord-chat.github.io/';
+const S = zord.settings, AR = zord.lang === 'ar', CHAT = 'https://raw.githack.com/Zord-Chat/zord-chat.github.io/main/v113/';
 const T = AR ? { every: 'ابحث أو اكتب عنوانًا', into: e => `ابحث في ${e} أو اكتب عنوانًا`, chat: 'محادثات ومكالمات وقصص وريلز', get: 'التطبيق', getP: 'لأندرويد، أو ثبّته من هنا', add: 'إضافة موقع', edit: 'تعديل الموقع', name: 'الاسم', addr: 'العنوان، مثل example.com', bad: 'اكتب عنوان موقع، مثل example.com', remove: 'حذف', cancel: 'إلغاء', save: 'حفظ', done: 'تم', settings: 'الإعدادات', on: 'شغّل الموسيقى', off: 'أوقف الموسيقى', hi: ['تصبح على خير', 'صباح الخير', 'مساء الخير', 'مساء الخير'], comma: '، ',
     language: 'اللغة', look: 'المظهر', custom: 'لونك', dark: 'نسخة داكنة من لونك', corners: 'الزوايا', shapes: { cut: 'مقصوصة', round: 'دائرية', square: 'مربعة' }, engine: 'محرك البحث', suggest: 'اقتراحات أثناء الكتابة', suggestP: 'ما تكتبه يصل إلى ويكيبيديا. أوقفها فلا يخرج شيء حتى تبحث.', wall: 'الخلفية', walls: { ribbon: 'شريط Z', stars: 'نجوم', waves: 'أمواج', bubbles: 'فقاعات', photo: 'صورتك', still: 'ثابتة' }, speed: 'سرعة الخلفية', photoBad: 'تعذّر فتح هذه الصورة. جرّب صورة أخرى.', clock: 'الساعة والتحية', yours: 'اسمك', intro: 'حركة الافتتاح', music: 'الموسيقى', tracks: { drift: 'هادئة', pulse: 'نابضة', rain: 'مطر' }, volume: 'مستوى الصوت', sites: 'مواقعك', editIt: t => `تعديل ${t}`, install: 'ثبّت Zord على هذا الجهاز', stays: 'كل ما تختاره هنا يبقى في هذا المتصفح.', reset: 'أعد كل شيء كما كان', sure: 'اضغط مرة أخرى للتأكيد' }
   : { every: 'Search or type an address', into: e => `Search ${e} or type an address`, chat: 'Chats, calls, stories and reels', get: 'Get the app', getP: 'For Android, or install it here', add: 'Add site', edit: 'Edit site', name: 'Name', addr: 'Address, such as example.com', bad: 'Enter a web address, such as example.com', remove: 'Remove', cancel: 'Cancel', save: 'Save', done: 'Done', settings: 'Settings', on: 'Turn music on', off: 'Turn music off', hi: ['Good night', 'Good morning', 'Good afternoon', 'Good evening'], comma: ', ',
@@ -16,7 +16,8 @@ async function load() {
   $('#dial').replaceChildren(...d.dial.map((s, i) => { let t; const stop = () => clearTimeout(t);
       return h('a', { className: 'd', href: s.url, rel: 'noreferrer', draggable: false, oncontextmenu: e => { e.preventDefault(); stop(); edit(s, i); }, ontouchstart: () => { t = setTimeout(() => edit(s, i), 600); }, ontouchmove: stop, ontouchend: stop }, fav(s, 36), h('span', {}, s.title)); }),
     h('button', { className: 'd add', onclick: () => edit() }, h('span', { className: 'p', icon: 'plus' }), h('span', {}, T.add)));
-  $('#chat').replaceChildren(h('img', { src: 'zordchat.svg', width: 46, height: 46, alt: '' }), h('span', {}, h('b', {}, 'Zord Chat'), h('small', {}, T.chat))); $('#chat').href = CHAT;
+  $('#chat').replaceChildren(h('img', { src: 'zordia-192.png', width: 46, height: 46, alt: '' }), h('span', {}, h('b', {}, 'Zordia'), h('small', {}, T.chat))); $('#chat').href = CHAT;
+  [...$('#dial').children].forEach((el, i) => el.style.setProperty('--i', i));
   $('#get').hidden = zord.installed; $('#get').replaceChildren(h('span', { icon: ['download', 20] }), h('span', {}, h('b', {}, T.get), h('small', {}, T.getP)));
   const mute = $('#mute'); mute.title = d.music ? T.off : T.on; mute.setAttribute('aria-label', mute.title); mute.innerHTML = icon(d.music ? 'volume-2' : 'volume-x', 20); mute.onclick = () => { zord.set({ music: !S.music }); sound(); load(); };
   hello = d.clock ? d.name : null; greet();
@@ -80,11 +81,12 @@ function greet() {
 setInterval(greet, 5000);
 // Three plates fly in, lock into the Z and open onto the page. Any key or click skips it.
 function intro(t) {
-  const [a, b, lum] = t.plates, part = (cls, d, fill) => `<path class="${cls}" d="${d}" fill="${fill}"/>`;
   const o = h('div', { id: 'intro', 'aria-hidden': 'true' }); o.style.background = t.frame;
-  o.innerHTML = `<div><svg viewBox="0 0 24 24">${part('p1', 'M2 3H22V8H2Z', '#fff')}${part('p2', 'M14.200 9.400H22L19.400 11.800H11.600Z', `hsl(${a} 72% ${lum + 8}%)`)}${part('p3', 'M10.400 12.900H18.200L15.600 15.300H7.800Z', `hsl(${b} 72% ${lum + 8}%)`)}${part('p4', 'M2 16H22V21H2Z', '#fff')}</svg><b>Zord</b></div>`;
+  o.innerHTML = '<div><img src="logo-256.png" alt="" width="176" height="176" decoding="async"><b>Zord Web</b></div>';
   const done = () => { o.remove(); removeEventListener('keydown', done, true); };
-  o.onclick = done; addEventListener('keydown', done, true); o.addEventListener('animationend', e => { if (e.animationName === 'open') done(); }); document.body.append(o); setTimeout(done, 2600);
+  o.onclick = done; addEventListener('keydown', done, true);
+  o.addEventListener('animationend', e => { if (e.animationName === 'intro-out') done(); });
+  document.body.append(o); setTimeout(done, 1800);
 }
 // Other wallpapers. Each places its parts from a fixed list, so nothing jumps when the window changes size.
 const bits = Array.from({ length: 90 }, (_, i) => { const r = k => (Math.sin((i + 1) * k) * 43758.5453) % 1; return [Math.abs(r(12.99)), Math.abs(r(78.23)), Math.abs(r(39.42))]; });
