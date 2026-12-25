@@ -2,7 +2,7 @@
 // and everything it remembers stays in this browser.
 (() => {
   const DIAL = [['YouTube', 'https://www.youtube.com/'], ['Gmail', 'https://mail.google.com/'], ['Maps', 'https://www.google.com/maps'], ['Wikipedia', 'https://www.wikipedia.org/'], ['Reddit', 'https://www.reddit.com/'], ['WhatsApp', 'https://web.whatsapp.com/'], ['GitHub', 'https://github.com/']].map(([title, url]) => ({ title, url }));
-  const START = { theme: 'zord', hue: 265, customDark: false, shape: 'cut', wallpaper: 'ribbon', speed: 1, motion: true, clock: true, name: '', intro: true, music: false, track: 'drift', volume: 35, engine: 'zord', rules: {}, searx: '', dial: DIAL };
+  const START = { theme: 'zord', hue: 265, customDark: false, shape: 'cut', ext: [], tabs: true, panel: false, scale: 1, wallpaper: 'ribbon', speed: 1, motion: true, clock: true, name: '', intro: true, music: false, track: 'drift', volume: 35, engine: 'zord', rules: {}, searx: '', dial: DIAL };
   let saved = {}; try { saved = JSON.parse(localStorage.zord || '{}') || {}; } catch {}
   const s = { ...START, ...saved }; if (!Array.isArray(s.dial)) s.dial = DIAL;
   const asked = new URLSearchParams(location.search).get('lang');

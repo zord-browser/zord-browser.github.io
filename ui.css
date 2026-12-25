@@ -1,0 +1,152 @@
+/* The shared shell: top bar, tabs, the Zordia panel, extensions and the settings sheet.
+   Colours come from the theme painter, so every theme works without extra rules. */
+:root{--zbar:56px;--zr:16px;--zshadow:0 18px 40px -28px #000;--zscale:1}
+html{--zord-scale:1}
+html[data-ext~="text-large"]{--zord-scale:1.12}
+html[data-ext~="calm"] *{animation:none!important;transition:none!important}
+html[data-ext~="calm"] #wall{opacity:.25}
+html[data-ext~="no-images"] .fav{visibility:hidden}
+html[data-ext~="dense"]{--zord-gap:.55}
+body{font-size:calc(16px * var(--zord-scale))}
+
+#zbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;min-height:var(--zbar);padding:8px max(10px,env(safe-area-inset-left)) 8px max(10px,env(safe-area-inset-right));
+  background:color-mix(in srgb,var(--frame) 88%,transparent);backdrop-filter:blur(14px) saturate(1.2);box-shadow:inset 0 -1px 0 var(--line)}
+#zbar .zmark{display:flex;align-items:center;gap:8px;flex:none;color:var(--frameInk);text-decoration:none;font:700 15px Chakra,Readex,sans-serif}
+#zbar .zmark img{width:30px;height:30px;border-radius:9px}
+#zbar .zmark b{letter-spacing:-.01em}
+#zbar .zgrow{flex:1;min-width:0}
+
+.ztabs{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.ztabs::-webkit-scrollbar{display:none}
+.ztab{display:flex;align-items:center;gap:7px;flex:none;max-width:210px;padding:6px 10px;border:0;border-radius:0 12px;corner-shape:bevel;
+  background:color-mix(in srgb,var(--frameInk) 8%,transparent);color:color-mix(in srgb,var(--frameInk) 78%,transparent);font:600 12.5px Readex,Cairo,system-ui,sans-serif;cursor:pointer}
+.ztab img{width:16px;height:16px;border-radius:5px;opacity:.9}
+.ztab span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ztab.on{background:var(--accent);color:var(--accentInk)}
+.ztab .x{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;opacity:.55}
+.ztab .x:hover{background:color-mix(in srgb,currentColor 22%,transparent);opacity:1}
+.ztabs .new{display:grid;place-items:center;flex:none;width:30px;height:30px;border:0;border-radius:9px;background:color-mix(in srgb,var(--frameInk) 8%,transparent);color:var(--frameInk);cursor:pointer}
+.ztabs .new:hover{background:color-mix(in srgb,var(--frameInk) 16%,transparent)}
+
+.zacts{display:flex;align-items:center;gap:6px;flex:none}
+.zbtn{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:11px;background:color-mix(in srgb,var(--frameInk) 8%,transparent);color:var(--frameInk);cursor:pointer}
+.zbtn:hover{background:color-mix(in srgb,var(--frameInk) 18%,transparent)}
+.zbtn.on{background:var(--accent);color:var(--accentInk)}
+.zbtn img{width:22px;height:22px;border-radius:7px}
+
+/* Phone: a bar with the mark, the tabs and one menu button, plus a bottom nav. */
+@media (max-width:720px){
+  #zbar{gap:8px;padding-block:6px}
+  #zbar .zmark b{display:none}
+  .zacts .zbtn.hide-phone{display:none}
+  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+}
+#znav{position:fixed;inset-inline:0;bottom:0;z-index:45;display:none;align-items:stretch;gap:2px;padding:6px max(6px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-right));
+  background:color-mix(in srgb,var(--frame) 94%,transparent);backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 var(--line)}
+#znav a,#znav button{flex:1;display:grid;place-items:center;gap:3px;min-height:52px;border:0;background:none;color:color-mix(in srgb,var(--frameInk) 72%,transparent);font:600 10.5px Readex,Cairo,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+#znav .on{color:var(--accent)}
+#znav img{width:22px;height:22px;border-radius:7px}
+@media (max-width:720px){#znav{display:flex}}
+
+/* Zordia, as a side panel: conversations on one side, the thread on the other. */
+#zchat{position:fixed;z-index:60;inset-block:0;inset-inline-end:0;width:min(390px,100vw);display:flex;flex-direction:column;
+  background:var(--surface);color:var(--ink);box-shadow:-24px 0 60px -40px #000,inset 1px 0 0 var(--line);transform:translateX(100%);
+  transition:transform .32s var(--spring,cubic-bezier(.2,.9,.2,1));visibility:hidden}
+#zchat[dir="rtl"]{transform:translateX(-100%)}
+#zchat.open{transform:none;visibility:visible}
+@supports (height:100dvh){#zchat{height:100dvh}}
+@media (max-width:720px){#zchat{inset-block:auto 0;height:86dvh;width:100vw;border-radius:22px 22px 0 0;transform:translateY(100%)}}
+.zc-head{position:relative;display:flex;align-items:center;gap:10px;padding:14px 14px 12px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 20%,transparent),transparent);box-shadow:inset 0 -1px 0 var(--line)}
+.zc-head img.big{width:38px;height:38px;border-radius:12px}
+.zc-head b{display:block;font:800 15px Readex,Cairo,sans-serif}
+.zc-head small{color:var(--muted);font-size:11.5px}
+.zc-head .zbtn{margin-inline-start:auto;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.zc-list{flex:1;overflow:auto;padding:8px}
+.zc-row{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border:0;border-radius:14px;background:none;color:var(--ink);text-align:start;cursor:pointer}
+.zc-row:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.zc-row img{width:38px;height:38px;border-radius:12px;flex:none}
+.zc-row .who{flex:1;min-width:0}
+.zc-row .who b{display:block;font:700 13.5px Readex,Cairo,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zc-row .who span{display:block;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zc-row .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+.zc-thread{flex:1;display:flex;flex-direction:column;min-height:0}
+.zc-back{display:flex;align-items:center;gap:6px;padding:8px 12px;border:0;background:none;color:var(--muted);font:600 12.5px Readex,Cairo,sans-serif;cursor:pointer}
+.zc-msgs{flex:1;overflow:auto;padding:6px 12px 12px;display:flex;flex-direction:column;gap:8px}
+.zc-msg{max-width:82%;padding:9px 12px;border-radius:14px;font-size:13.5px;line-height:1.6;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.zc-msg.me{margin-inline-start:auto;background:var(--accent);color:var(--accentInk)}
+.zc-msg time{display:block;margin-top:3px;font-size:10px;opacity:.6}
+.zc-form{display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));box-shadow:inset 0 1px 0 var(--line)}
+.zc-form input{flex:1;min-height:42px;padding:0 14px;border:0;border-radius:12px;background:var(--raised);color:var(--ink);font:500 14px Readex,Cairo,sans-serif;box-shadow:inset 0 0 0 1px var(--line)}
+.zc-form button{width:44px;border:0;border-radius:12px;background:var(--accent);color:var(--accentInk);cursor:pointer}
+.zc-foot{padding:10px 14px 14px;display:flex;gap:8px}
+.zc-foot a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border-radius:12px;text-decoration:none;font:700 12.5px Readex,Cairo,sans-serif;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.zc-foot a.main{background:var(--accent);color:var(--accentInk)}
+#zveil{position:fixed;inset:0;z-index:55;background:#000a;opacity:0;visibility:hidden;transition:opacity .25s}
+#zveil.on{opacity:1;visibility:visible}
+
+/* The settings sheet and the extensions page share these cards. */
+.zsheet{position:fixed;z-index:70;inset:0;display:grid;place-items:center;padding:16px;background:#000a;backdrop-filter:blur(3px)}
+.zsheet[hidden]{display:none}
+.zsheet .box{width:min(560px,100%);max-height:88dvh;overflow:auto;padding:18px;background:var(--surface);color:var(--ink);border-radius:0 22px;corner-shape:bevel;box-shadow:var(--zshadow),inset 0 0 0 1px var(--line)}
+.zsheet h2{display:flex;align-items:center;gap:9px;margin:0 0 12px;font:800 17px Readex,Cairo,sans-serif}
+.zsheet h2 img{width:30px;height:30px;border-radius:9px}
+.zsheet h3{margin:18px 0 8px;font:700 12.5px Readex,Cairo,sans-serif;color:var(--muted);letter-spacing:.02em}
+.zrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--raised);box-shadow:inset 0 0 0 1px var(--line);margin-bottom:8px}
+.zrow .t{flex:1;min-width:0;font:600 13.5px Readex,Cairo,sans-serif}
+.zrow small{display:block;color:var(--muted);font-weight:500;font-size:11.5px;margin-top:2px}
+.zrow img{width:28px;height:28px;border-radius:9px;flex:none}
+.zrow select,.zrow input[type=range]{max-width:150px}
+.zsw{appearance:none;width:44px;height:26px;border-radius:99px;background:color-mix(in srgb,var(--ink) 20%,transparent);position:relative;cursor:pointer;flex:none;border:0}
+.zsw::after{content:"";position:absolute;inset-block:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:inset-inline-start .2s}
+.zsw:checked{background:var(--accent)}
+.zsw:checked::after{inset-inline-start:21px}
+.zpills{display:flex;flex-wrap:wrap;gap:6px}
+.zpill{padding:8px 12px;border:0;border-radius:10px;background:var(--raised);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:600 12.5px Readex,Cairo,sans-serif;cursor:pointer}
+.zpill.on{background:var(--accent);color:var(--accentInk);box-shadow:none}
+.zbtn2{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border:0;border-radius:11px;background:var(--raised);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:700 12.5px Readex,Cairo,sans-serif;cursor:pointer;text-decoration:none}
+.zbtn2.main{background:var(--accent);color:var(--accentInk);box-shadow:none}
+
+/* Extensions: one card per extension, the mark on every card. */
+.zexts{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.zext{position:relative;display:flex;gap:12px;padding:14px;border-radius:0 16px;corner-shape:bevel;background:var(--raised);box-shadow:inset 0 0 0 1.5px var(--line)}
+.zext img{width:44px;height:44px;border-radius:13px;flex:none}
+.zext b{display:block;font:700 14px Readex,Cairo,sans-serif}
+.zext p{margin:4px 0 0;color:var(--muted);font-size:12.5px;line-height:1.6}
+.zext .zsw{margin-inline-start:auto}
+.zext.on{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 55%,var(--line))}
+.zsec{max-width:1180px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 40px}
+.zhero{position:relative;overflow:hidden;margin:0 auto;max-width:1180px;padding:26px max(16px,env(safe-area-inset-left)) 10px}
+.zhero img.bg{position:absolute;inset-inline-end:-40px;top:-50px;width:min(300px,45vw);opacity:.05;pointer-events:none}
+.zhero h1{margin:0;font:800 clamp(24px,4.6vw,38px) Readex,Cairo,sans-serif;letter-spacing:-.01em}
+.zhero p{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.7;max-width:62ch}
+.zfoot{margin-top:26px;padding-top:14px;box-shadow:inset 0 1px 0 var(--line);color:var(--muted);font-size:12.5px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.zfoot img{width:26px;height:26px;border-radius:8px}
+.zfoot a{color:inherit}
+.zc-note{margin:0;padding:0 14px 12px;color:var(--muted);font-size:11.5px;line-height:1.6}
+
+/* Extension effects. Each one is visible, and none of them touches the markup. */
+html[data-ext~="big-links"] #list a{font-size:1.06em;font-weight:600}
+html[data-ext~="wide"] #page{max-width:1320px}
+html[data-ext~="contrast"]{filter:contrast(1.09) saturate(1.03)}
+html[data-ext~="mark"] body::after{content:"";position:fixed;inset-inline-end:-60px;bottom:-70px;width:min(420px,55vw);height:min(420px,55vw);z-index:-1;
+  background:url("icon-192.png") center/contain no-repeat;opacity:.045;pointer-events:none}
+html.no-motion *{animation:none!important;transition:none!important}
+html.no-motion #wall{opacity:.3}
+
+/* The shell takes the first row, so the pages below it start under the bar. */
+body.newtab.has-zbar #z{padding-top:var(--zbar)}
+body.newtab.has-zbar #chat,body.newtab.has-zbar #get,body.newtab.has-zbar #cog{display:none}
+body:not(.newtab).has-zbar #top #home{display:none}
+body.no-tabs #zbar .zgrow{display:none}
+@media (max-width:720px){
+  .zc-foot{flex-direction:column}
+  .zsheet .box{padding:14px;border-radius:18px}
+}
+
+/* Two-language pages: show only the reader's language. */
+body.extpage[lang] [lang]{}
+html[lang="ar"] body.extpage [lang="en"],html[lang="en"] body.extpage [lang="ar"]{display:none}
+body.extpage .zhero h1 span,body.extpage .zfoot span{display:inline}
+
+body.extpage{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+@media (min-width:721px){body.extpage{padding-bottom:32px}}
