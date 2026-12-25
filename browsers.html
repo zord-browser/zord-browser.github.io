@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>المتصفحات المشهورة — Zord Web</title>
+<meta name="description" content="دليل المتصفحات المشهورة: المحرّك، الحماية، الخصوصية، والحرية — وأين يقف Zord Web بينها.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0B0A0C">
+<link rel="canonical" href="https://zord-browser.github.io/browsers.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="المتصفحات المشهورة — Zord Web">
+<meta property="og:description" content="عشرة متصفحات، محرّكاتها، وحمايتها، وأين يقف Zord Web بينها.">
+<meta property="og:image" content="https://zord-browser.github.io/share.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="readex-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<script>
+(function () {
+  var d = document.documentElement, l;
+  try { l = JSON.parse(localStorage.zord || '{}').lang; } catch (e) { }
+  l = new URLSearchParams(location.search).get('lang') || l || (/^ar/i.test(navigator.language || '') ? 'ar' : 'en');
+  if (l === 'en') { d.lang = 'en'; d.dir = 'ltr'; }
+})();
+</script>
+<style>
+body{background:radial-gradient(120% 90% at 92% -10%,#2A0A12 0,#0B0A0C 58%),var(--frame);min-height:100dvh}
+h1,h2,h3{margin:0}
+a{color:inherit}
+.wrap{width:min(1080px,100% - 36px);margin:0 auto;padding:clamp(18px,4vw,44px) 0 64px}
+html[lang=en] [lang=ar],html[lang=ar] [lang=en]{display:none}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:clamp(18px,3vw,32px)}
+.top img{width:38px;height:38px;border-radius:11px}
+.top b{font:600 15px Chakra,Readex,sans-serif;letter-spacing:.01em}
+.top nav{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap}
+.top nav a,.lang{padding:7px 13px;border-radius:0 10px;corner-shape:bevel;box-shadow:inset 0 0 0 1.5px var(--line);font-size:13px;font-weight:600;text-decoration:none}
+.top nav a:hover,.lang:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.hero h1{font-size:clamp(30px,6.4vw,54px);line-height:1.06;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{margin:12px 0 0;max-width:60ch;color:var(--muted);font-size:clamp(14px,1.7vw,16.5px);line-height:1.6}
+.hero p b{color:var(--ink);font-weight:600}
+.crit{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.crit li{padding:11px 14px;border-radius:0 14px;corner-shape:bevel;background:var(--raised);box-shadow:inset 0 0 0 1.5px var(--line)}
+.crit b{display:block;font:600 13.5px Chakra,Readex,sans-serif}
+.crit span{display:block;margin-top:3px;color:var(--muted);font-size:12.5px;line-height:1.45}
+h2{font-size:clamp(20px,3.2vw,27px);margin:clamp(34px,6vw,56px) 0 6px}
+h2 + .sub{margin:0 0 16px;color:var(--muted);font-size:13.5px;max-width:62ch;line-height:1.6}
+.scroller{overflow-x:auto;border-radius:0 18px;corner-shape:bevel;box-shadow:inset 0 0 0 1.5px var(--line)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:13px}
+th,td{text-align:start;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--raised);font:600 12px Chakra,Readex,sans-serif;color:var(--muted);white-space:nowrap}
+tbody tr:hover{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+td b{font-weight:600}
+.yes{color:#5BD98A}.no{color:var(--muted)}.part{color:#E8B03A}
+.cards{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.card{padding:16px 17px;border-radius:0 18px;corner-shape:bevel;background:var(--raised);box-shadow:inset 0 0 0 1.5px var(--line);display:flex;flex-direction:column;gap:9px}
+.card header{display:flex;align-items:center;gap:10px}
+.dot{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:0 9px;corner-shape:bevel;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);font:600 13px Chakra,Readex,sans-serif}
+.card h3{font-size:16px}
+.card .meta{margin-inline-start:auto;color:var(--muted);font-size:11.5px;text-align:end;line-height:1.35}
+.card p{margin:0;font-size:13px;line-height:1.55;color:var(--ink)}
+.card p small{display:block;color:var(--muted);font-size:12.5px;margin-top:5px}
+.tag{align-self:flex-start;padding:3px 9px;border-radius:0 8px;corner-shape:bevel;background:color-mix(in srgb,var(--ink) 9%,transparent);font-size:11px;font-weight:600;color:var(--muted)}
+.stand{margin-top:14px;padding:20px 22px;border-radius:0 20px;corner-shape:bevel;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 14%,transparent),transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 35%,transparent)}
+.stand h3{font-size:18px;margin-bottom:8px}
+.stand p{margin:0 0 10px;font-size:13.5px;line-height:1.65;color:var(--ink)}
+.stand ul{margin:0;padding-inline-start:18px;color:var(--muted);font-size:13px;line-height:1.7}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn.big{padding:13px 22px;font-size:14px}
+footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px;font-size:13px}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <img src="icon-192.png" alt="">
+    <b>Zord Web</b>
+    <nav>
+      <a href="./"><span lang="ar">البداية</span><span lang="en">Start page</span></a>
+      <a href="search.html"><span lang="ar">البحث</span><span lang="en">Search</span></a>
+      <a href="app/"><span lang="ar">التطبيق</span><span lang="en">App</span></a>
+      <button class="lang" id="lang" type="button"><span lang="ar">English</span><span lang="en">العربية</span></button>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <h1><span lang="ar">المتصفحات المشهورة، <em>بلا مبالغة</em></span><span lang="en">The browsers everyone knows, <em>without the hype</em></span></h1>
+    <p><span lang="ar">عشرة متصفحات يستخدمها الناس كل يوم: ما محرّكها، وماذا تحمي، وأين حدودها. ثم <b>أين يقف Zord Web</b> بينها بصراحة، وأين لا يقف.</span><span lang="en">Ten browsers people use every day: which engine runs them, what they protect, and where they stop. Then <b>where Zord Web stands</b> honestly, and where it does not.</span></p>
+    <ul class="crit">
+      <li><b><span lang="ar">المحرّك</span><span lang="en">The engine</span></b><span><span lang="ar">Blink أو WebKit أو Gecko، وهو ما يحدّد السرعة والتوافق.</span><span lang="en">Blink, WebKit or Gecko. The engine decides speed and compatibility.</span></span></li>
+      <li><b><span lang="ar">الحماية</span><span lang="en">Protection</span></b><span><span lang="ar">هل يوقف الإعلانات والمتعقبين قبل التحميل؟</span><span lang="en">Does it stop ads and trackers before they load?</span></span></li>
+      <li><b><span lang="ar">الخصوصية</span><span lang="en">Privacy</span></b><span><span lang="ar">من يرى سجلّك: جهازك وحده، أم خدمة تُزامن؟</span><span lang="en">Who sees your history: your device, or a syncing service?</span></span></li>
+      <li><b><span lang="ar">الحرية</span><span lang="en">Freedom</span></b><span><span lang="ar">مفتوح المصدر؟ يقبل الإضافات؟ يعمل على كل نظام؟</span><span lang="en">Open source? Extensions? Every system?</span></span></li>
+    </ul>
+  </header>
+
+  <h2><span lang="ar">جدول سريع</span><span lang="en">Quick table</span></h2>
+  <p class="sub"><span lang="ar">اسحب الجدول أفقيًا على الهاتف. المعلومات صحيحة حتى نهاية 2026 وتتغيّر بتغيّر الإصدارات.</span><span lang="en">Drag the table sideways on a phone. Facts are right as of late 2026 and change with releases.</span></p>
+  <div class="scroller">
+    <table>
+      <thead>
+        <tr>
+          <th><span lang="ar">المتصفح</span><span lang="en">Browser</span></th>
+          <th><span lang="ar">المحرّك</span><span lang="en">Engine</span></th>
+          <th><span lang="ar">منذ</span><span lang="en">Since</span></th>
+          <th><span lang="ar">المنصّات</span><span lang="en">Platforms</span></th>
+          <th><span lang="ar">حجب الإعلانات</span><span lang="en">Ad blocking</span></th>
+          <th><span lang="ar">مفتوح</span><span lang="en">Open source</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><b>Chrome</b></td><td>Blink</td><td>2008</td><td><span lang="ar">الكل</span><span lang="en">All</span></td><td class="no"><span lang="ar">لا</span><span lang="en">No</span></td><td class="part"><span lang="ar">جزئيًا</span><span lang="en">Partly</span></td></tr>
+        <tr><td><b>Safari</b></td><td>WebKit</td><td>2003</td><td><span lang="ar">آبل</span><span lang="en">Apple</span></td><td class="no"><span lang="ar">لا</span><span lang="en">No</span></td><td class="part"><span lang="ar">جزئيًا</span><span lang="en">Partly</span></td></tr>
+        <tr><td><b>Edge</b></td><td>Blink</td><td>2015</td><td><span lang="ar">الكل</span><span lang="en">All</span></td><td class="part"><span lang="ar">حماية تعقّب</span><span lang="en">Tracking</span></td><td class="no"><span lang="ar">لا</span><span lang="en">No</span></td></tr>
+        <tr><td><b>Firefox</b></td><td>Gecko</td><td>2004</td><td><span lang="ar">الكل</span><span lang="en">All</span></td><td class="part"><span lang="ar">حماية موسّعة</span><span lang="en">Strict</span></td><td class="yes"><span lang="ar">نعم</span><span lang="en">Yes</span></td></tr>
+        <tr><td><b>Brave</b></td><td>Blink</td><td>2019</td><td><span lang="ar">الكل</span><span lang="en">All</span></td><td class="yes"><span lang="ar">نعم</span><span lang="en">Yes</span></td><td class="yes"><span lang="ar">نعم</span><span lang="en">Yes</span></td></tr>
+        <tr><td><b>Opera</b></td><td>Blink</td><td>1995</td><td><span lang="ar">الكل</span><span lang="en">All</span></td><td class="yes"><span lang="ar">نعم</span><span lang="en">Yes</span></td><td class="no"><span lang="ar">لا</span><span lang="en">No</span></td></tr>
+        <tr><td><b>Vivaldi</b></td><td>Blink</td><td>2016</td><td><span lang="ar">الكل</span><span lang="en">All</span></td><td class="yes"><span lang="ar">مدمج</span><span lang="en">Built in</span></td><td class="no"><span lang="ar">لا</span><span lang="en">No</span></td></tr>
+        <tr><td><b>Samsung Internet</b></td><td>Blink</td><td>2015</td><td><span lang="ar">أندرويد</span><span lang="en">Android</span></td><td class="part"><span lang="ar">مانعات محتوى</span><span lang="en">Blockers</span></td><td class="no"><span lang="ar">لا</span><span lang="en">No</span></td></tr>
+        <tr><td><b>DuckDuckGo</b></td><td>Blink / WebKit</td><td>2022</td><td><span lang="ar">الكل</span><span lang="en">All</span></td><td class="yes"><span lang="ar">نعم</span><span lang="en">Yes</span></td><td class="part"><span lang="ar">جزئيًا</span><span lang="en">Partly</span></td></tr>
+        <tr><td><b>Tor</b></td><td>Gecko</td><td>2008</td><td><span lang="ar">الكل</span><span lang="en">All</span></td><td class="yes"><span lang="ar">نعم</span><span lang="en">Yes</span></td><td class="yes"><span lang="ar">نعم</span><span lang="en">Yes</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2><span lang="ar">واحدًا واحدًا</span><span lang="en">One by one</span></h2>
+  <p class="sub"><span lang="ar">قوّة كل متصفح، وثمنها، وما يفعله Zord Web حيالها — لا نسخة من أحد، ولا ادّعاء بأننا محرّك جديد.</span><span lang="en">Each browser's strength, its price, and what Zord Web does about it — no copy of anyone, and no claim to be a new engine.</span></p>
+  <ul class="cards">
+    <li class="card"><header><span class="dot">C</span><h3>Chrome</h3><span class="meta">Blink · 2008</span></header>
+      <span class="tag"><span lang="ar">الأوسع انتشارًا</span><span lang="en">Most used</span></span>
+      <p><span lang="ar">أسرع في دعم معايير الويب، وأكبر مكتبة إضافات.<small>الثمن: يرسل بيانات استخدام كثيرة إلى Google، ولا يحجب الإعلانات، وإضافات الحجب صارت أضعف مع Manifest V3.</small></span><span lang="en">Fastest at new web standards, with the largest extension library.<small>The price: it sends a lot of usage data to Google, blocks no ads, and ad blockers got weaker under Manifest V3.</small></span></p>
+    </li>
+    <li class="card"><header><span class="dot">S</span><h3>Safari</h3><span class="meta">WebKit · 2003</span></header>
+      <span class="tag"><span lang="ar">الأخفّ على آبل</span><span lang="en">Gentlest on Apple</span></span>
+      <p><span lang="ar">أقل استهلاكًا للبطارية على iPhone وMac، ومنع تعقّب ذكي يقطع أدوات التتبّع عبر المواقع.<small>الثمن: لا يعمل خارج آبل، والإضافات محدودة، وكل متصفح على iOS كان مجبرًا على محرّكه.</small></span><span lang="en">The lightest on battery across iPhone and Mac, with tracking prevention that cuts cross-site trackers.<small>The price: Apple-only, few extensions, and for years every iOS browser had to use its engine.</small></span></p>
+    </li>
+    <li class="card"><header><span class="dot">E</span><h3>Edge</h3><span class="meta">Blink · 2015</span></header>
+      <span class="tag"><span lang="ar">مدمج في ويندوز</span><span lang="en">Built into Windows</span></span>
+      <p><span lang="ar">وُلد بمحرّك EdgeHTML ثم انتقل إلى Blink عام 2020. حماية تعقّب بثلاث درجات، وقارئ PDF قوي.<small>الثمن: إضافات Microsoft وتذكير دائم بخدماتها، وحماية التعقّب ليست حجب إعلانات.</small></span><span lang="en">Born on EdgeHTML, moved to Blink in 2020. Three levels of tracking prevention and a strong PDF reader.<small>The price: Microsoft add-ons, constant nudges toward its services, and tracking prevention is not ad blocking.</small></span></p>
+    </li>
+    <li class="card"><header><span class="dot">F</span><h3>Firefox</h3><span class="meta">Gecko · 2004</span></header>
+      <span class="tag"><span lang="ar">المستقل الوحيد</span><span lang="en">The last big independent</span></span>
+      <p><span lang="ar">المحرّك الوحيد غير Blink المتبقّي بقوّة، ومفتوح المصدر بالكامل، بحماية موسّعة توقف المتعقّبين والمعروفين بالبصمة.<small>الثمن: بعض المواقع تُختبر على Blink فقط فتظهر فيها أخطاء.</small></span><span lang="en">The only strong non-Blink engine left, fully open source, with strict protection that stops trackers and known fingerprinters.<small>The price: some sites are tested only on Blink, so they break here first.</small></span></p>
+    </li>
+    <li class="card"><header><span class="dot">B</span><h3>Brave</h3><span class="meta">Blink · 2019</span></header>
+      <span class="tag"><span lang="ar">حجب من الأساس</span><span lang="en">Blocking by default</span></span>
+      <p><span lang="ar">يوقف الإعلانات والمتعقّبين دون إعداد، ويخفي نوافذ الكوكيز، ويعوّض المواقع برموز BAT.<small>الثمن: نظام المكافآت يشتّت البعض، وبعض المواقع تكسرها الحماية الافتراضية حتى تستثنيها.</small></span><span lang="en">Blocks ads and trackers out of the box, hides cookie banners, and pays sites back with BAT tokens.<small>The price: the rewards system distracts some people, and aggressive defaults break a few sites until you exempt them.</small></span></p>
+    </li>
+    <li class="card"><header><span class="dot">O</span><h3>Opera</h3><span class="meta">Blink · 1995</span></header>
+      <span class="tag"><span lang="ar">أدوات جاهزة</span><span lang="en">Tools included</span></span>
+      <p><span lang="ar">أقدم اسم في القائمة، انتقل من Presto إلى Blink عام 2013. يضم VPN مجاني وحاجب إعلانات.<small>الثمن: ملكية صينية وسياسة خصوصية أوسع من منافسيه، والـVPN يحدّ من سرعتك.</small></span><span lang="en">The oldest name here, moved from Presto to Blink in 2013. It ships a free in-browser VPN and an ad blocker.<small>The price: Chinese ownership and a broader privacy policy than rivals, and the VPN caps your speed.</small></span></p>
+    </li>
+    <li class="card"><header><span class="dot">V</span><h3>Vivaldi</h3><span class="meta">Blink · 2016</span></header>
+      <span class="tag"><span lang="ar">تخصيص عميق</span><span lang="en">Deep customisation</span></span>
+      <p><span lang="ar">يبني فوق Chromium كل ما حُذف منه: تبويبات مكدّسة، لوحات جانبية، محرّر ملاحظات، وأوامر سريعة.<small>الثمن: واجهة مزدحمة للمبتدئ، ومغلق المصدر، وأثقل على الأجهزة القديمة.</small></span><span lang="en">Adds back everything Chromium removed: tab stacks, side panels, a notes editor, quick commands.<small>The price: a busy interface for newcomers, closed source, heavier on old devices.</small></span></p>
+    </li>
+    <li class="card"><header><span class="dot">SI</span><h3>Samsung Internet</h3><span class="meta">Blink · 2015</span></header>
+      <span class="tag"><span lang="ar">مدمج في سامسونج</span><span lang="en">Preinstalled on Samsung</span></span>
+      <p><span lang="ar">جاهز على هواتف سامسونج، ويدعم مانعات محتوى مستقلة ووضع قراءة ليلي.<small>الثمن: يعمل جيدًا على سامسونج فقط، ومزامنته محدودة.</small></span><span lang="en">Ready on Samsung phones, supports separate content blockers, and has a good night reading mode.<small>The price: it shines on Samsung only, and syncing is limited.</small></span></p>
+    </li>
+    <li class="card"><header><span class="dot">DDG</span><h3>DuckDuckGo</h3><span class="meta">Blink / WebKit · 2022</span></header>
+      <span class="tag"><span lang="ar">زر الحرق</span><span lang="en">The fire button</span></span>
+      <p><span lang="ar">يمسح كل شيء بلمسة، ويحجب المتعقّبين قبل التحميل، وبحثه لا يبني ملفًا عنك.<small>الثمن: لا إضافات، وميزاته أقل من متصفح كامل.</small></span><span lang="en">Erases everything in one tap, blocks trackers before they load, and its search builds no profile of you.<small>The price: no extensions, and fewer features than a full browser.</small></span></p>
+    </li>
+    <li class="card"><header><span class="dot">T</span><h3>Tor Browser</h3><span class="meta">Gecko · 2008</span></header>
+      <span class="tag"><span lang="ar">إخفاء العنوان</span><span lang="en">Hides your address</span></span>
+      <p><span lang="ar">يمرّر زياراتك عبر ثلاث نقاط فلا يعرف الموقع من أنت، ويوحّد بصمة المتصفح بين المستخدمين.<small>الثمن: بطيء بطبيعته، وبعض المواقع تحجبه، ولا يصلح للفيديو.</small></span><span lang="en">Routes you through three hops so a site cannot tell who you are, and makes everyone look alike.<small>The price: slow by design, blocked by some sites, and no good for video.</small></span></p>
+    </li>
+  </ul>
+
+  <h2><span lang="ar">أين يقف Zord Web</span><span lang="en">Where Zord Web stands</span></h2>
+  <div class="stand">
+    <h3><span lang="ar">لست متصفحًا بمحرّك جديد — وهذا مقصود</span><span lang="en">Not a browser with a new engine — on purpose</span></h3>
+    <p><span lang="ar">Zord Web هو <b>صفحة بداية</b> و<b>بحث يسأل عدة مصادر معًا</b>، مع <b>تطبيق أندرويد</b> يفتحه فورًا. يعمل داخل محرّك جهازك، فلا يضيف طبقة تُبطئ الصفحات ولا يطلب صلاحيات لا يحتاجها.</span><span lang="en">Zord Web is <b>a start page</b> and <b>a search that asks many sources at once</b>, with <b>an Android app</b> that opens it instantly. It runs on your device's own engine, so it adds no layer that slows pages down and asks for no permissions it does not need.</span></p>
+    <ul>
+      <li><span lang="ar">مقارنةً بـChrome: لا حساب، ولا مزامنة، ولا مربّعات إعلانية في صفحة البداية.</span><span lang="en">Against Chrome: no account, no sync, no ad tiles on the start page.</span></li>
+      <li><span lang="ar">مقارنةً بـBrave: يُبقي المتعقّبين خارج البحث والتطبيق، دون نظام مكافآت.</span><span lang="en">Against Brave: it keeps trackers out of search and the app, without a rewards system.</span></li>
+      <li><span lang="ar">مقارنةً بـFirefox وTor: لا يدّعي إخفاء هويتك؛ يعطيك بحثًا هادئًا وسريعًا، وتُبقي متصفحك للحماية القصوى.</span><span lang="en">Against Firefox and Tor: it never claims to hide you; it gives you quiet, fast search, and you keep your own browser for maximum protection.</span></li>
+      <li><span lang="ar">مقارنةً بـSafari وSamsung Internet: يعمل على أي جهاز، لأنه موقع قبل أن يكون تطبيقًا.</span><span lang="en">Against Safari and Samsung Internet: it works on any device, because it is a website before it is an app.</span></li>
+    </ul>
+    <div class="cta">
+      <a class="btn main big" href="app/#download"><span lang="ar">نزّل تطبيق Zord Web</span><span lang="en">Download Zord Web</span></a>
+      <a class="btn big" href="app/"><span lang="ar">صفحة التطبيق</span><span lang="en">The app page</span></a>
+      <a class="btn big" href="./"><span lang="ar">جرّبه كموقع</span><span lang="en">Try it as a website</span></a>
+    </div>
+  </div>
+
+  <footer>
+    <a href="./"><span lang="ar">صفحة البداية</span><span lang="en">Start page</span></a>
+    <a href="search.html"><span lang="ar">البحث</span><span lang="en">Search</span></a>
+    <a href="app/"><span lang="ar">تطبيق Zord Web</span><span lang="en">Zord Web app</span></a>
+    <a href="https://rawcdn.githack.com/Zord-Chat/zord-chat.github.io/main/cdn/"><span lang="ar">Zordia، المحادثات</span><span lang="en">Zordia, messages</span></a>
+    <a href="https://lordzsx.github.io/"><span lang="ar">My Zord</span><span lang="en">My Zord</span></a>
+    <a href="llms.txt">llms.txt</a>
+  </footer>
+</div>
+<script>
+document.getElementById('lang').onclick = function () {
+  var d = document.documentElement, toEn = d.lang !== 'en', u = new URL(location.href);
+  d.lang = toEn ? 'en' : 'ar';
+  d.dir = toEn ? 'ltr' : 'rtl';
+  u.searchParams.set('lang', d.lang);
+  history.replaceState(null, '', u);
+  try { var z = JSON.parse(localStorage.zord || '{}'); z.lang = d.lang; localStorage.zord = JSON.stringify(z); } catch (e) { }
+};
+</script>
+</body>
+</html>
