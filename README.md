@@ -1,4 +1,4 @@
-# Zord Browser website
+# Zord Web website
 
 The start page, Zord Engine search and the download page for the Android app. Plain files, no build step here.
 

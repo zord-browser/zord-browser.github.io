@@ -1,8 +1,8 @@
-# Zord Browser
+# Zord Web
 
-> Zord Browser (زورد براوزر) صفحة بداية حيّة وبحث يسأل أماكن كثيرة معًا ومواقعك في مكان واحد — كموقع على أي جهاز أو كتطبيق أندرويد يحجب الإعلانات والمتعقّبين. الموقع: https://zord-browser.github.io/
+> Zord Web (زورد براوزر) صفحة بداية حيّة وبحث يسأل أماكن كثيرة معًا ومواقعك في مكان واحد — كموقع على أي جهاز أو كتطبيق أندرويد يحجب الإعلانات والمتعقّبين. الموقع: https://zord-browser.github.io/
 
-Zord Browser is an Arabic/English start page, a multi-source search engine ("Zord Engine"), and a home for your own sites. As a website it runs on any phone or computer; as an Android app it is a full browser that blocks ads and trackers, keeps tabs in spaces, and erases your trail in one tap. The website has no build step: it is plain HTML/CSS/JS served from GitHub Pages.
+Zord Web is an Arabic/English start page, a multi-source search engine ("Zord Engine"), and a home for your own sites. As a website it runs on any phone or computer; as an Android app it is a full browser that blocks ads and trackers, keeps tabs in spaces, and erases your trail in one tap. The website has no build step: it is plain HTML/CSS/JS served from GitHub Pages.
 
 - الموقع الرسمي: https://zord-browser.github.io/
 - صفحة تطبيق أندرويد: https://zord-browser.github.io/app/
@@ -12,7 +12,7 @@ Zord Browser is an Arabic/English start page, a multi-source search engine ("Zor
 
 ## فكرة المشروع (Idea)
 
-Zord Browser يجمع ثلاث فكرات في منتج واحد:
+Zord Web يجمع ثلاث فكرات في منتج واحد:
 
 - **صفحة بداية حيّة**: خلفية متحركة (شريط Z، نجوم، أمواج، فقاعات، أو صورتك)، ساعة وتحية باسمك، وأيقونات مواقعك.
 - **بحث متعدد المصادر**: Zord Engine يسأل Bing وBrave وSearXNG وMarginalia وWikipedia وStack Overflow وHacker News وأخبار Bing وغيرها، ويدمج الإجابات في صفحة واحدة على جهازك.
