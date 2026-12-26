@@ -1,0 +1,222 @@
+/* The browser around the pages.
+   Phone (under 900px): Chrome and Samsung Internet — one omnibox on top, one bar of
+   buttons at the bottom. Tablet and desktop: Opera GX — tabs across the top, the
+   address row under them, the rail down the left edge, and Zordia docked on the right.
+   Colours are fixed here on purpose: the GX look is the point, not the theme. */
+:root{
+  --gx:#ff2b56;--gx-hi:#ff5f7f;--gx-ink:#f4f0fa;--gx-muted:#9b8fab;
+  --gx-bg:#08070c;--gx-win:#0b0911;--gx-panel:#12101a;--gx-panel2:#181423;
+  --gx-line:#2a2138;--gx-line2:#3a2b4d;
+  --gx-mono:ui-monospace,"SFMono-Regular",Menlo,"Cascadia Mono",monospace;
+  --gx-cut:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px));
+  --zbar:38px;
+}
+html,body{background:var(--gx-bg)}
+
+/* ── top strip: tabs, and nothing else ───────────────────────────────────── */
+#zbar{
+  position:sticky;top:0;z-index:50;gap:6px;min-height:var(--zbar);padding:5px 8px;
+  background:linear-gradient(180deg,#140f1c,#0c0a12);
+  box-shadow:inset 0 -1px 0 var(--gx-line);backdrop-filter:none;
+}
+#zbar .zmark{color:var(--gx-ink);font:700 12px var(--gx-mono);letter-spacing:.16em;text-transform:uppercase}
+#zbar .zmark img{width:19px;height:19px;border-radius:50%;box-shadow:0 0 0 1.5px var(--gx),0 0 12px -2px var(--gx)}
+#zbar .zmark b{font-weight:700}
+#zbar .zgrow{overflow:visible}
+.ztabs{gap:4px}
+.ztab{
+  gap:7px;max-width:230px;padding:0 10px;min-height:29px;border-radius:0;
+  clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);
+  background:#1a1524;color:#a79ab6;font:600 12px var(--gx-mono);letter-spacing:.02em;
+}
+.ztab:hover{background:#221a2f;color:#e8e1f3}
+.ztab img{width:15px;height:15px;border-radius:50%}
+.ztab.on{background:linear-gradient(180deg,var(--gx-hi),var(--gx));color:#1a0410;font-weight:800;box-shadow:0 0 18px -6px var(--gx)}
+.ztab.on img{box-shadow:0 0 0 1px #ffffff59}
+.ztab .x{width:15px;height:15px;border-radius:4px}
+.ztabs .new{border-radius:0;clip-path:var(--gx-cut);background:#1a1524;color:#c9bed6;width:29px;height:29px}
+.ztabs .new:hover{background:var(--gx);color:#1a0410}
+
+.zacts{gap:4px}
+.zacts .zbtn{width:29px;height:29px;border-radius:0;clip-path:var(--gx-cut);background:#181321;color:#bcb0ca}
+.zacts .zbtn:hover{background:#241b31;color:#fff}
+.zacts .zbtn.on{background:var(--gx);color:#1a0410}
+.zacts .zbtn img{width:17px;height:17px;border-radius:50%}
+.zacts .gxcount{font:700 12px var(--gx-mono);color:#d9d0e6}
+.zacts .gxcount b{font-weight:700}
+
+/* ── the address row ─────────────────────────────────────────────────────── */
+#gxaddr{
+  position:sticky;top:var(--zbar);z-index:49;display:flex;align-items:center;gap:6px;
+  padding:5px 8px 7px;background:#0c0a12;box-shadow:inset 0 -1px 0 #1d1729;
+}
+#gxaddr .nav{display:grid;place-items:center;width:26px;height:26px;border:0;border-radius:6px;background:none;color:#a397b1;cursor:pointer}
+#gxaddr .nav:hover{background:#1b1526;color:#fff}
+#gxaddr .nav[disabled]{opacity:.35;cursor:default}
+#gxaddr .box{
+  flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;
+  background:#151120;border-radius:0;clip-path:var(--gx-cut);
+  box-shadow:inset 0 0 0 1px var(--gx-line);color:var(--gx-ink);
+}
+#gxaddr .box:focus-within{box-shadow:inset 0 0 0 1px var(--gx),0 0 0 3px #ff2b5620}
+#gxaddr .box img{width:15px;height:15px;border-radius:50%;flex:none;opacity:.85}
+#gxaddr input{
+  flex:1;min-width:0;border:0;background:none;color:var(--gx-ink);
+  font:500 13px var(--gx-mono);letter-spacing:.01em;outline:none;
+}
+#gxaddr input::placeholder{color:#7f738e}
+#gxaddr .go{display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:0;clip-path:var(--gx-cut);background:#1d1729;color:#e6dff0;cursor:pointer}
+#gxaddr .go:hover{background:var(--gx);color:#1a0410}
+#gxaddr .tag{display:none;padding:2px 7px;border:1px solid var(--gx-line2);color:#8f83a0;font:700 9.5px var(--gx-mono);letter-spacing:.14em;text-transform:uppercase}
+
+/* ── the rail ────────────────────────────────────────────────────────────── */
+body.has-zbar #znav{
+  position:fixed;inset-block:calc(var(--zbar) + 47px) 0;inset-inline-start:0;inset-inline-end:auto;z-index:46;
+  display:flex;flex-direction:column;align-items:stretch;gap:2px;width:58px;padding:10px 0 12px;
+  background:linear-gradient(180deg,#100d18,#0a0810);box-shadow:inset -1px 0 0 var(--gx-line);
+}
+body.has-zbar #znav::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:2px;background:linear-gradient(180deg,transparent,var(--gx) 30%,var(--gx) 70%,transparent);opacity:.45}
+#znav a,#znav button{
+  flex:none;display:grid;place-items:center;gap:0;min-height:0;width:40px;height:38px;margin:0 auto;padding:0;
+  border:0;background:none;color:#94869f;font:600 9px var(--gx-mono);text-decoration:none;cursor:pointer;border-radius:0;
+}
+#znav a span,#znav button span{display:grid;place-items:center}
+#znav a{position:relative}
+#znav a::after,#znav button::after{content:none}
+#znav a:hover,#znav button:hover{color:#fff;background:#1a1424}
+#znav .on{color:#1a0410;background:linear-gradient(180deg,var(--gx-hi),var(--gx));box-shadow:0 0 20px -6px var(--gx)}
+#znav img{width:20px;height:20px;border-radius:50%}
+/* the words that sit under the rail icons in GX have no room here; the title does the job */
+body.has-zbar #znav a,#znav button{font-size:0}
+body.has-zbar main,body.has-zbar #top{padding-inline-start:58px}
+body.has-zbar #z,body.has-zbar #page{padding-inline-start:58px}
+
+/* ── Zordia, docked on the right ─────────────────────────────────────────── */
+#zchat{
+  width:min(360px,100vw);background:linear-gradient(180deg,#100d18,#0b0911);color:var(--gx-ink);
+  box-shadow:-30px 0 70px -50px #000,inset 1px 0 0 var(--gx-line);transform:translateX(102%);
+}
+#zchat[dir="rtl"]{transform:translateX(-102%)}
+#zchat.open{transform:none}
+#zchat.open::before{content:"";position:absolute;inset-block:0;inset-inline-start:-2px;width:2px;background:linear-gradient(180deg,transparent,var(--gx),transparent)}
+.zc-head{
+  gap:10px;padding:12px 12px 11px;background:linear-gradient(180deg,#1d1428,#120f1a);
+  box-shadow:inset 0 -1px 0 var(--gx-line);
+}
+.zc-head img.big{width:32px;height:32px;border-radius:50%;box-shadow:0 0 0 1.5px var(--gx),0 0 14px -3px var(--gx)}
+.zc-head b{font:700 13px var(--gx-mono);letter-spacing:.16em;text-transform:uppercase;color:#fff}
+.zc-head small{color:#8f83a0;font:600 10.5px var(--gx-mono);letter-spacing:.05em}
+.zc-head .zbtn{border-radius:0;clip-path:var(--gx-cut);background:#221a2e;color:#d9d0e6}
+.zc-row{border-radius:0;clip-path:var(--gx-cut)}
+.zc-row:hover{background:#1c1626}
+.zc-row img{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1px var(--gx-line2)}
+.zc-row .dot{background:var(--gx);box-shadow:0 0 10px var(--gx)}
+.zc-msg{border-radius:0;clip-path:var(--gx-cut);background:#1b1526;box-shadow:inset 0 0 0 1px #241d31}
+.zc-msg.me{background:linear-gradient(180deg,var(--gx-hi),var(--gx));color:#1a0410;box-shadow:none;font-weight:600}
+.zc-form{box-shadow:inset 0 1px 0 var(--gx-line)}
+.zc-form input{border-radius:0;clip-path:var(--gx-cut);background:#161120;box-shadow:inset 0 0 0 1px var(--gx-line);font-family:var(--gx-mono);font-size:12.5px}
+.zc-form button{border-radius:0;clip-path:var(--gx-cut);background:var(--gx);color:#1a0410}
+.zc-foot a{border-radius:0;clip-path:var(--gx-cut);background:#1b1526;color:#e3dcf0;font:700 11px var(--gx-mono);letter-spacing:.1em;text-transform:uppercase}
+.zc-foot a.main{background:linear-gradient(180deg,var(--gx-hi),var(--gx));color:#1a0410}
+.zc-note{color:#7f738e;font-size:11px}
+#zveil{background:#040308b8}
+
+/* ── sheet, cards, headings ──────────────────────────────────────────────── */
+.zsheet{background:#040308b8}
+.zsheet .box{
+  width:min(600px,100%);border-radius:0;
+  clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));
+  background:linear-gradient(180deg,#151020,#0d0b13);box-shadow:inset 0 0 0 1px var(--gx-line2),0 40px 90px -50px #000;color:var(--gx-ink);
+}
+.zsheet h2{font:700 13px var(--gx-mono);letter-spacing:.18em;text-transform:uppercase;color:#fff}
+.zsheet h2 img{width:24px;height:24px;border-radius:50%;box-shadow:0 0 0 1.5px var(--gx)}
+.zsheet h3{margin:20px 0 8px;color:#8f83a0;font:700 10.5px var(--gx-mono);letter-spacing:.2em;text-transform:uppercase}
+.zrow{border-radius:0;clip-path:var(--gx-cut);background:#191324;box-shadow:inset 0 0 0 1px #251d33}
+.zrow .t{font:600 13px "Readex Pro",Cairo,system-ui,sans-serif}
+.zrow small{color:#8b7f99;font-size:11px}
+.zpill{border-radius:0;clip-path:var(--gx-cut);background:#191324;box-shadow:inset 0 0 0 1px #251d33;color:#e6dff0;font:700 11.5px var(--gx-mono);letter-spacing:.06em}
+.zpill.on{background:linear-gradient(180deg,var(--gx-hi),var(--gx));color:#1a0410;box-shadow:none}
+.zbtn2{border-radius:0;clip-path:var(--gx-cut);background:#191324;box-shadow:inset 0 0 0 1px #251d33;color:#e6dff0;font:700 11.5px var(--gx-mono);letter-spacing:.06em}
+.zbtn2.main{background:linear-gradient(180deg,var(--gx-hi),var(--gx));color:#1a0410;box-shadow:none}
+.zsw{background:#2b2338}
+.zsw:checked{background:var(--gx)}
+
+/* ── the page area ───────────────────────────────────────────────────────── */
+body.has-zbar #z{padding-top:calc(var(--zbar) + 47px)}
+body.newtab{background:radial-gradient(120% 90% at 50% -10%,#1a0f24 0%,#08070c 55%,#050408 100%)}
+body.newtab #wall{opacity:.62;filter:grayscale(.85) brightness(.72) contrast(1.1)}
+body.has-zbar::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;
+  box-shadow:inset 0 0 0 1px #ff2b5633,inset 0 0 90px -40px #ff2b5640}
+body.newtab::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(58% 42% at 50% -6%,#ff2b5626,transparent 72%),radial-gradient(46% 38% at 88% 96%,#ff2b5614,transparent 72%)}
+.zhero h1{font:700 clamp(22px,3.4vw,30px) var(--gx-mono);letter-spacing:.22em;text-transform:uppercase}
+.zhero p{color:#a294b3}
+.zext{border-radius:0;clip-path:var(--gx-cut);background:#13101b;box-shadow:inset 0 0 0 1px #241d31}
+.zext.on{box-shadow:inset 0 0 0 1.5px var(--gx)}
+.zext img{width:38px;height:38px;border-radius:50%}
+.zfoot{color:#8b7f99}
+
+/* ── phone: Chrome and Samsung Internet ──────────────────────────────────── */
+@media (max-width:899px){
+  :root{--zbar:56px}
+  body{background:#0b0b0f}
+  #zbar{
+    gap:8px;padding:max(6px,env(safe-area-inset-top)) 10px 6px;
+    background:#121218;box-shadow:inset 0 -1px 0 #242430;backdrop-filter:blur(12px);
+  }
+  #zbar .zmark{flex:none;font:0/0 a}
+  #zbar .zmark img{width:26px;height:26px;border-radius:8px;box-shadow:0 0 0 1px #2f2b3c}
+  #zbar .zgrow{flex:1;min-width:0;overflow:hidden;display:flex;align-items:center}
+  .ztabs{flex:1;min-width:0;overflow:hidden;gap:0}
+  .ztab{
+    flex:1;min-width:0;max-width:none;height:40px;padding:0 14px;border-radius:24px;clip-path:none;
+    background:#26262f;color:#e6e2ee;font:600 13.5px "Readex Pro",Cairo,system-ui,sans-serif;
+    box-shadow:inset 0 0 0 1px #33333f;
+  }
+  .ztab:not(.on){display:none}
+  .ztab.on{background:#26262f;color:#f2eef8;box-shadow:inset 0 0 0 1px #3a3a48}
+  .ztab.on img{width:17px;height:17px;border-radius:6px;box-shadow:none}
+  .ztab .x{margin-inline-start:auto;width:22px;height:22px;border-radius:50%;background:#3a3a48;opacity:1}
+  .ztabs .new{display:none}
+  .zacts{gap:6px}
+  .zacts .zbtn,#zbar .zbtn{width:40px;height:40px;border-radius:12px;clip-path:none;background:none;color:#c9c4d4}
+  .zacts .zbtn:first-child{display:none}
+  .zacts .hide-phone{display:none}
+  .zacts .gxcount{width:34px;height:34px;border-radius:9px;background:#26262f;color:#f2eef8;font:700 12px var(--gx-mono)}
+  .zacts .gxcount::after{content:"";position:absolute;margin:-18px 0 0 16px;width:7px;height:7px;border-radius:2px;background:#3a3a48}
+  #znav span:last-child{font:600 9.5px "Readex Pro",Cairo,system-ui,sans-serif}
+  .zacts .zbtn img{width:24px;height:24px;border-radius:50%;box-shadow:0 0 0 1px #33333f}
+  #gxaddr{display:none}
+  body.has-zbar #z{padding-top:calc(var(--zbar) + 4px)}
+  body.newtab #wall{opacity:.4}
+
+  body.has-zbar #znav{
+    display:flex;inset-block:auto 0;inset-inline:0;width:auto;flex-direction:row;align-items:stretch;gap:0;
+    padding:4px 2px calc(4px + env(safe-area-inset-bottom));background:#121218;
+    box-shadow:inset 0 1px 0 #242430;backdrop-filter:blur(14px);
+  }
+  body.has-zbar #znav::before{content:none}
+  body.has-zbar #znav a,body.has-zbar #znav button{
+    flex:1;width:auto;height:auto;min-height:48px;margin:0;border-radius:12px;font-size:10px;
+    display:grid;gap:2px;color:#9c96a8;
+  }
+  body.has-zbar #znav .on{background:none;color:var(--gx);box-shadow:none}
+  #znav img{width:22px;height:22px;border-radius:50%}
+  body.has-zbar main,body.has-zbar #top,body.has-zbar #z,body.has-zbar #page{padding-inline-start:0;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+
+  #zchat{inset-block:auto 0;height:88dvh;width:100vw;border-radius:20px 20px 0 0;transform:translateY(102%)}
+  #zchat.open{transform:none}
+  #zchat.open::before{inset-inline-start:50%;inset-block-start:6px;width:44px;height:3px;margin-inline-start:-22px;border-radius:2px;background:#3a3348}
+  .zc-head{padding-top:16px;border-radius:20px 20px 0 0}
+  .zc-head b{font:700 12px var(--gx-mono)}
+  .zsheet .box{width:100%;border-radius:20px 20px 0 0;clip-path:none}
+  .zsheet{align-items:end;padding:0}
+  .zsheet .box{border-radius:20px 20px 0 0;max-height:88dvh}
+}
+
+/* A wider tablet sits between the two, so the rail only appears once there is room. */
+@media (min-width:900px) and (max-width:1100px){
+  body.has-zbar #znav{width:52px}
+  body.has-zbar main,body.has-zbar #top,body.has-zbar #z,body.has-zbar #page{padding-inline-start:52px}
+  #zchat{width:min(320px,42vw)}
+}
