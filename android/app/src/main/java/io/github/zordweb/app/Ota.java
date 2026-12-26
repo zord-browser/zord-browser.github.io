@@ -105,7 +105,8 @@ final class Ota {
     }
 
     private static JSONObject json(String where) throws IOException {
-        HttpURLConnection link = open(where);
+        // githack keeps answers for hours, so every manifest read asks for a fresh copy.
+        HttpURLConnection link = open(where + (where.contains("?") ? "&" : "?") + "t=" + System.currentTimeMillis());
         try (InputStream in = new BufferedInputStream(link.getInputStream())) {
             StringBuilder text = new StringBuilder();
             byte[] buffer = new byte[4096];
