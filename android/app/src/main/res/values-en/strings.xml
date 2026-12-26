@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Zord Web</string>
+    <string name="update_title">An update is ready</string>
+    <string name="update_note">A newer Zord Web%s. It downloads, then the installer takes over. Your settings and tabs stay as they are.</string>
+    <string name="update_now">Update</string>
+    <string name="update_later">Later</string>
+    <string name="update_started">Downloading the update…</string>
+    <string name="update_failed">Could not download the update, try later</string>
+    <string name="update_permission">Allow Zord Web to install apps, then try again</string>
+</resources>
