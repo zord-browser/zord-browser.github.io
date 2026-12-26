@@ -1,6 +1,6 @@
 'use strict';
 // The one place to change when a new version is published.
-const RELEASE = { version: '2.3.1', file: 'Zord-2.3.1.apk', bytes: 4714501, sha256: '0e05ced29f0ffb2ad77b48b0dc821ed35cfe1cde43310166906283cdc26ed52d' };
+const RELEASE = { version: '2.4.0', file: 'Zord-2.4.0.apk', bytes: 4725049, sha256: 'fc80b1716f642b2add42cccc491d706d345f3874f60e585657c98fc675405171' };
 
 // The browser's own themes, copied from desktop/src/main/themes.js in the Zord-Browser repository.
 const LOOKS = {
