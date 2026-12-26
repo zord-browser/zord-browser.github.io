@@ -21,8 +21,10 @@
   ];
   const ext = () => (Array.isArray(S.ext) ? S.ext : []);
   const hasExt = id => ext().includes(id);
+  const scale = () => (S.scale || 1) * (hasExt('text-large') ? 1.12 : 1);
   function applyExt() {
     document.documentElement.dataset.ext = ext().join(' ');
+    document.documentElement.style.setProperty('--zord-scale', scale());
     if (hasExt('arabic-first') && zord.lang !== 'ar') zord.set({ lang: 'ar' });
   }
   function toggleExt(id) {
@@ -38,12 +40,18 @@
   const tabs = () => { const t = read(TK, []); return Array.isArray(t) ? t : []; };
   const saveTabs = t => write(TK, t.slice(-12));
   function newTab(q = '', kind = '') {
+    const blank = tabs().find(t => !t.q);
+    if (!q && blank) { write(AK, blank.id); return blank; }
     const tab = { id: uid(), q, kind, title: q };
     saveTabs([...tabs(), tab]); write(AK, tab.id); return tab;
   }
   function closeTab(id) {
-    const left = tabs().filter(t => t.id !== id); saveTabs(left);
-    if (read(AK) === id) write(AK, left.at(-1)?.id || '');
+    const all = tabs(), at = all.findIndex(t => t.id === id), left = all.filter(t => t.id !== id);
+    saveTabs(left);
+    if (read(AK) !== id) return null;
+    const next = left[Math.min(at, left.length - 1)];
+    write(AK, next?.id || '');
+    return next || 'blank';
   }
   function goTab(tab) {
     write(AK, tab.id);
@@ -151,7 +159,7 @@
       row(L('حجم النص', 'Text size'), L('من 100% إلى 130%', '100% to 130%'),
         h('input', {
           type: 'range', min: 1, max: 1.3, step: .05, value: S.scale || 1,
-          oninput: e => { document.documentElement.style.setProperty('--zord-scale', e.target.value); zord.set({ scale: +e.target.value }); },
+          oninput: e => { zord.set({ scale: +e.target.value }); document.documentElement.style.setProperty('--zord-scale', scale()); },
         })),
       row(L('الحركة', 'Motion'), L('خلفية متحركة وتأثيرات', 'Moving background and effects'),
         h('input', {
@@ -183,7 +191,7 @@
         h('a', { className: 'zbtn2', href: 'browsers.html' }, L('المتصفحات المشهورة', 'Famous browsers')),
         h('a', { className: 'zbtn2', href: 'app/' }, L('التطبيق', 'App')),
         h('button', { className: 'zbtn2 main', type: 'button', onclick: () => { sheetWrap?.remove(); sheetWrap = null; } }, L('تم', 'Done'))));
-    sheetWrap = h('div', { className: 'zsheet', onclick: e => { if (e.target === sheetWrap) { sheetWrap.remove(); sheetWrap = null; } } }, box);
+    sheetWrap = h('div', { className: 'zsheet', id: 'zset', onclick: e => { if (e.target === sheetWrap) { sheetWrap.remove(); sheetWrap = null; } } }, box);
     document.body.append(sheetWrap);
   }
 
@@ -200,7 +208,13 @@
         h('span', {}, t.q || L('تبويب جديد', 'New tab')),
         h('i', {
           className: 'x', role: 'button', 'aria-label': L('أغلق', 'Close'),
-          onclick: e => { e.stopPropagation(); closeTab(t.id); drawTabs(); },
+          onclick: e => {
+            e.stopPropagation();
+            const next = closeTab(t.id);
+            if (next === 'blank') location.href = './';
+            else if (next) goTab(next);
+            else drawTabs();
+          },
         }, h('span', { icon: ['x', 12] })))),
         h('button', {
           className: 'new', type: 'button', 'aria-label': L('تبويب جديد', 'New tab'),
@@ -240,10 +254,15 @@
 
   window.UI = { EXT, hasExt, toggleExt, applyExt, sheet, openPanel, tabs: { list: tabs, add: newTab, close: closeTab, open: goTab, sync: syncTab } };
 
+  addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (panel?.classList.contains('open')) { openPanel(false); return; }
+    if (sheetWrap) { sheetWrap.remove(); sheetWrap = null; }
+  });
+
   addEventListener('DOMContentLoaded', () => {
     const page = document.body.classList.contains('newtab') ? 'start' : document.body.classList.contains('extpage') ? 'ext' : 'search';
     document.body.classList.add('has-zbar');
-    document.documentElement.style.setProperty('--zord-scale', S.scale || 1);
     if (S.motion === false) document.documentElement.classList.add('no-motion');
     applyExt();
     syncTab(); bar(page); buildPanel();
