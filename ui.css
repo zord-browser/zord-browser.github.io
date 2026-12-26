@@ -150,3 +150,35 @@ body.extpage .zhero h1 span,body.extpage .zfoot span{display:inline}
 
 body.extpage{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 @media (min-width:721px){body.extpage{padding-bottom:32px}}
+
+/* ---- 2.5: the shell, sharpened. Depth instead of flat boxes, one accent ring. ---- */
+:root{--zring:0 0 0 1px color-mix(in srgb,var(--frameInk) 10%,transparent);--zglow:0 12px 34px -20px color-mix(in srgb,var(--accent) 75%,transparent)}
+#zbar{min-height:60px;background:linear-gradient(180deg,color-mix(in srgb,var(--frame) 94%,transparent),color-mix(in srgb,var(--frame) 76%,transparent));backdrop-filter:blur(22px) saturate(1.35);box-shadow:inset 0 -1px 0 var(--line)}
+#zbar .zmark img{box-shadow:var(--zglow)}
+.ztabs{gap:7px;padding:3px 0}
+.ztab{border-radius:999px;padding:7px 12px;box-shadow:var(--zring);transition:transform .16s,background .16s,color .16s}
+.ztab:hover:not(.on){transform:translateY(-1px)}
+.ztab.on{box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 55%,transparent),var(--zglow)}
+.ztabs .new{width:32px;height:32px;border-radius:999px;box-shadow:var(--zring);transition:transform .18s,background .16s}
+.ztabs .new:hover{transform:rotate(90deg)}
+.zbtn{border-radius:50%;box-shadow:var(--zring);transition:background .16s,transform .12s}
+.zbtn:hover{background:color-mix(in srgb,var(--accent) 16%,var(--frameInk) 4%)}
+.zbtn:active{transform:scale(.94)}
+.zsheet .box{width:min(600px,100%);padding:16px 16px 20px;background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 94%,var(--accent) 6%),var(--surface));box-shadow:var(--zshadow),inset 0 0 0 1px var(--line)}
+.zsheet h2{position:sticky;top:-16px;z-index:2;margin:-16px -16px 4px;padding:16px;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(12px);box-shadow:inset 0 -1px 0 var(--line)}
+.zsheet h3{display:flex;align-items:center;gap:8px;margin:20px 0 8px;color:color-mix(in srgb,var(--ink) 82%,transparent);font-size:11.5px;letter-spacing:.07em}
+.zsheet h3::before{content:"";width:3px;height:13px;border-radius:2px;background:var(--accent);flex:none}
+.zrow{transition:background .16s}
+.zrow:hover{background:color-mix(in srgb,var(--raised) 88%,var(--accent) 12%)}
+.zfield{min-height:38px;width:min(190px,44vw);padding:0 12px;border:0;border-radius:10px;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);font:600 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;box-shadow:inset 0 0 0 1px var(--line)}
+.zfield:focus{outline:2px solid color-mix(in srgb,var(--accent) 70%,transparent);outline-offset:1px}
+.zpill.on{box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 55%,transparent),var(--zglow)}
+.zext{transition:transform .18s,box-shadow .18s}
+.zext:hover{transform:translateY(-2px)}
+:where(#zbar,.ztab,.zbtn,.zpill,.zbtn2,.zrow,.zext,#znav a,#znav button):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:720px){
+  #znav{inset-inline:10px;bottom:calc(8px + env(safe-area-inset-bottom));border-radius:20px;padding:6px;box-shadow:0 18px 44px -22px #000,inset 0 1px 0 var(--line)}
+  #znav a,#znav button{border-radius:14px}
+  #znav .on{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}

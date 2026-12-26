@@ -2,7 +2,7 @@
 // and everything it remembers stays in this browser.
 (() => {
   const DIAL = [['YouTube', 'https://www.youtube.com/'], ['Gmail', 'https://mail.google.com/'], ['Maps', 'https://www.google.com/maps'], ['Wikipedia', 'https://www.wikipedia.org/'], ['Reddit', 'https://www.reddit.com/'], ['WhatsApp', 'https://web.whatsapp.com/'], ['GitHub', 'https://github.com/']].map(([title, url]) => ({ title, url }));
-  const START = { theme: 'zord', hue: 265, customDark: false, shape: 'cut', ext: [], tabs: true, panel: false, scale: 1, wallpaper: 'ribbon', speed: 1, motion: true, clock: true, name: '', intro: true, music: false, track: 'drift', volume: 35, engine: 'zord', rules: {}, searx: '', dial: DIAL };
+  const START = { theme: 'zord', hue: 265, customDark: false, shape: 'cut', ext: [], tabs: true, panel: false, scale: 1, wallpaper: 'ribbon', speed: 1, motion: true, clock: true, name: '', intro: true, music: false, track: 'drift', volume: 35, engine: 'google', rules: {}, key: '', cx: '', dial: DIAL };
   let saved = {}; try { saved = JSON.parse(localStorage.zord || '{}') || {}; } catch {}
   const s = { ...START, ...saved }; if (!Array.isArray(s.dial)) s.dial = DIAL;
   const asked = new URLSearchParams(location.search).get('lang');
@@ -11,14 +11,16 @@
   const set = o => { Object.assign(s, o); try { localStorage.zord = JSON.stringify(s); return true; } catch { return false; } };
   if (asked) set({});
 
-  const ENGINES = { zord: ['Zord Engine', 'search.html?q='], google: ['Google', 'https://www.google.com/search?q='], duckduckgo: ['DuckDuckGo', 'https://duckduckgo.com/?q='], brave: ['Brave Search', 'https://search.brave.com/search?q='], bing: ['Bing', 'https://www.bing.com/search?q='] };
-  const BANGS = { z: ENGINES.zord, g: ENGINES.google, ddg: ENGINES.duckduckgo, b: ENGINES.bing, i: ['Google Images', 'https://www.google.com/search?udm=2&q='], n: ['Google News', 'https://news.google.com/search?q='], m: ['Google Maps', 'https://www.google.com/maps/search/'], tr: ['Google Translate', 'https://translate.google.com/?sl=auto&text='], yt: ['YouTube', 'https://www.youtube.com/results?search_query='], w: ['Wikipedia', `https://${lang}.wikipedia.org/w/index.php?search=`], r: ['Reddit', 'https://www.reddit.com/search/?q='], gh: ['GitHub', 'https://github.com/search?q='], so: ['Stack Overflow', 'https://stackoverflow.com/search?q='], mdn: ['MDN', 'https://developer.mozilla.org/en-US/search?q='], npm: ['npm', 'https://www.npmjs.com/search?q='], a: ['Amazon', 'https://www.amazon.com/s?k='], e: ['eBay', 'https://www.ebay.com/sch/i.html?_nkw='], imdb: ['IMDb', 'https://www.imdb.com/find/?q='], tw: ['Twitch', 'https://www.twitch.tv/search?term='], st: ['Steam', 'https://store.steampowered.com/search/?term='], sp: ['Spotify', 'https://open.spotify.com/search/'], x: ['X', 'https://x.com/search?q='] };
-  const searchUrl = (q, e) => (ENGINES[e] || ENGINES[s.engine] || ENGINES.zord)[1] + encodeURIComponent(q);
+  // One engine. Its page is Zord's own, and it asks Google's API.
+  const ENGINES = { google: ['Google', 'search.html?q='] };
+  const BANGS = { g: ENGINES.google, i: ['Google Images', 'https://www.google.com/search?udm=2&q='], n: ['Google News', 'https://news.google.com/search?q='], m: ['Google Maps', 'https://www.google.com/maps/search/'], tr: ['Google Translate', 'https://translate.google.com/?sl=auto&text='], yt: ['YouTube', 'https://www.youtube.com/results?search_query='], w: ['Wikipedia', `https://${lang}.wikipedia.org/w/index.php?search=`], r: ['Reddit', 'https://www.reddit.com/search/?q='], gh: ['GitHub', 'https://github.com/search?q='], so: ['Stack Overflow', 'https://stackoverflow.com/search?q='], mdn: ['MDN', 'https://developer.mozilla.org/en-US/search?q='], npm: ['npm', 'https://www.npmjs.com/search?q='], a: ['Amazon', 'https://www.amazon.com/s?k='], e: ['eBay', 'https://www.ebay.com/sch/i.html?_nkw='], imdb: ['IMDb', 'https://www.imdb.com/find/?q='], tw: ['Twitch', 'https://www.twitch.tv/search?term='], st: ['Steam', 'https://store.steampowered.com/search/?term='], sp: ['Spotify', 'https://open.spotify.com/search/'], x: ['X', 'https://x.com/search?q='] };
+  const searchUrl = (q, e) => (ENGINES[e] || ENGINES[s.engine] || ENGINES.google)[1] + encodeURIComponent(q);
   function bang(q) {
     const m = /(?:^|\s)!([a-z0-9]+)(?=\s|$)/i.exec(q); if (!m) return null;
     const rest = q.replace(m[0], ' ').trim(), k = Object.hasOwn(BANGS, m[1].toLowerCase()) && BANGS[m[1].toLowerCase()];
-    if (!k) return { name: 'DuckDuckGo !' + m[1], query: rest, url: ENGINES.duckduckgo[1] + encodeURIComponent(q) };
-    return { name: k[0], query: rest, url: rest ? k[1] + encodeURIComponent(rest) : k === ENGINES.zord ? 'search.html' : new URL(k[1]).origin + '/' };
+    // An unknown !word is still a search, and the search engine is Google.
+    if (!k) return { name: 'Google !' + m[1], query: rest, url: ENGINES.google[1] + encodeURIComponent(q) };
+    return { name: k[0], query: rest, url: rest ? k[1] + encodeURIComponent(rest) : k === ENGINES.google ? 'search.html' : new URL(k[1]).origin + '/' };
   }
   // A dot is not enough: "node.js" and "notes.txt" are searches, not addresses.
   const FILE = /\.(js|ts|jsx|tsx|css|html?|json|txt|pdf|png|jpe?g|gif|svg|exe|apk|doc|docx|xls|xlsx|csv|xml|java|kt|cpp|php|rb|yml|yaml)$/i;
@@ -35,18 +37,18 @@
   // Wikimedia answers other websites only when the address says who is asking.
   const cors = u => /^https:\/\/(\w+\.wikipedia|commons\.wikimedia)\.org\/w\/api\.php/.test(u) ? u + '&origin=*' : u;
   async function text(url) {
-    if (!Engine.allowed(url, s.searx)) return null;
+    if (!Engine.allowed(url)) return null;
     const r = await fetch(cors(url), { credentials: 'omit', referrerPolicy: 'no-referrer' }); return r.ok ? r.text() : null;
   }
   let turn = 0;
   const does = {
-    newtab: () => ({ ...s, theme: themeFor(s), engine: ENGINES[s.engine]?.[0] || 'Zord Engine' }),
+    newtab: () => ({ ...s, theme: themeFor(s), engine: ENGINES[s.engine]?.[0] || 'Google' }),
     go: a => { const to = a.url || resolve(a.text || '', a.engine); if (!to) return; if (a.newTab) window.open(to, '_blank', 'noopener'); else location.href = to; },
     open: u => void window.open(u, '_blank', 'noopener'),
     dialSet({ i, title, url }) { const u = asUrl(url); if (!u) return false; const d = [...s.dial], o = { title: title.trim() || new URL(u).hostname.replace(/^www\./, ''), url: u }; if (i == null) d.push(o); else d[i] = o; return set({ dial: d }); },
     dialRemove: i => set({ dial: s.dial.filter((_, n) => n !== i) }),
     suggest(q) {
-      q = q.trim(); if (!q) return []; const out = [], sum = window.Engine?.calc(q), b = bang(q), u = asUrl(q), name = (window.searchWith ? ENGINES.zord : ENGINES[s.engine] || ENGINES.zord)[0];
+      q = q.trim(); if (!q) return []; const out = [], sum = window.Engine?.calc(q), b = bang(q), u = asUrl(q), name = 'Google';
       if (sum != null) out.push({ type: 'calc', text: '= ' + sum, sub: AR ? 'اضغط Enter للبحث عنها' : 'Press Enter to search for it', url: searchUrl(q) });
       else if (b) out.push({ type: 'bang', text: b.query || b.name, sub: b.name, url: b.url });
       else if (u) out.push({ type: 'url', text: q, sub: AR ? 'افتح هذا العنوان' : 'Open this address', url: u });
@@ -58,10 +60,10 @@
       const l = Engine.arabic(q) ? 'ar' : lang === 'ar' ? 'en' : lang;
       try { const r = await fetch(`https://${l}.wikipedia.org/w/api.php?action=opensearch&format=json&limit=6&origin=*&search=${encodeURIComponent(q)}`, { credentials: 'omit' }); return (await r.json())[1] || []; } catch { return []; }
     },
-    engineInfo: () => ({ lang: window.Engine?.arabic(new URLSearchParams(location.search).get('q') || '') ? 'ar' : AR ? 'en' : lang, searx: s.searx, braveKey: '', rules: s.rules, theme: themeFor(s) }),
+    engineInfo: () => ({ lang: window.Engine?.arabic(new URLSearchParams(location.search).get('q') || '') ? 'ar' : AR ? 'en' : lang, key: s.key || '', cx: s.cx || '', rules: s.rules, theme: themeFor(s) }),
     engineGet: u => text(u).catch(() => null),
     engineRule: ({ site, level }) => { const r = { ...s.rules }; if (level) r[site] = level; else delete r[site]; return set({ rules: r }); },
-    engineSet: o => set({ searx: o.searx }),
+    engineSet: o => set({ key: o.key || '', cx: o.cx || '' }),
   };
   START.suggest = true; if (saved.suggest === undefined) s.suggest = true;
   window.zord = { android: true, web: true, lang, ENGINES, settings: s, set, reset() { try { localStorage.removeItem('zord'); } catch {} }, on() {}, call: async (c, a) => does[c] ? does[c](a) : null };
