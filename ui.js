@@ -167,9 +167,17 @@
           onchange: e => { zord.set({ motion: e.target.checked }); document.documentElement.classList.toggle('no-motion', !e.target.checked); },
         })),
       h('h3', {}, L('البحث', 'Search')),
-      h('div', { className: 'zpills' },
-        Object.entries({ zord: 'Zord Engine', google: 'Google', duckduckgo: 'DuckDuckGo', brave: 'Brave', bing: 'Bing' })
-          .map(([k, n]) => pill(n, S.engine === k, () => { zord.set({ engine: k }); redraw(); }))),
+      h('div', { className: 'zpills' }, pill('Google', true, () => {})),
+      row(L('مفتاح Google', 'Google key'), L('لبحث يُقرأ داخل زورد، من Custom Search API. يبقى على هذا الجهاز.', 'For search read inside Zord, from Custom Search API. Stays on this device.'),
+        h('input', {
+          className: 'zfield', type: 'text', dir: 'ltr', placeholder: 'AIza…', value: S.key || '', autocomplete: 'off',
+          onchange: e => { zord.call('engineSet', { key: e.target.value.trim(), cx: S.cx || '' }); Object.assign(S, { key: e.target.value.trim() }); },
+        })),
+      row(L('معرّف المحرك', 'Engine id'), L('من programmablesearchengine.google.com', 'From programmablesearchengine.google.com'),
+        h('input', {
+          className: 'zfield', type: 'text', dir: 'ltr', placeholder: 'cx', value: S.cx || '', autocomplete: 'off',
+          onchange: e => { zord.call('engineSet', { key: S.key || '', cx: e.target.value.trim() }); Object.assign(S, { cx: e.target.value.trim() }); },
+        })),
       h('h3', {}, L('الشريط والتبويبات', 'Bar and tabs')),
       row(L('التبويبات', 'Tabs'), L('شريط تبويبات في الأعلى', 'A tab strip on top'),
         h('input', {

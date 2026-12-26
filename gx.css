@@ -220,3 +220,6 @@ body.newtab::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:
   body.has-zbar main,body.has-zbar #top,body.has-zbar #z,body.has-zbar #page{padding-inline-start:52px}
   #zchat{width:min(320px,42vw)}
 }
+
+/* The start page has its own search box, so the address row would only repeat it. */
+body.newtab #gxaddr{display:none}

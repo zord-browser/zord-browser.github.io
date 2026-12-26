@@ -4,14 +4,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self';style-src 'self' 'unsafe-inline';img-src 'self' https: data: blob:;connect-src 'self' https:;object-src 'none';base-uri 'none';form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Zord Web</title>
-<meta name="description" content="A start page that moves, search that asks many places at once, and your own sites. Arabic and English, free, as a website or an app. صفحة بداية متحركة وبحث في أماكن كثيرة معًا، موقعًا أو تطبيقًا.">
+<meta name="description" content="A start page that moves, Google search inside Zord, and your own sites. Arabic and English, free, as a website or an app. صفحة بداية متحركة وبحث Google داخل زورد، موقعًا أو تطبيقًا.">
 <meta name="theme-color" content="#0B0A0C">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://zord-browser.github.io/">
 <meta property="og:type" content="website"><meta property="og:title" content="Zord Web"><meta property="og:description" content="Your start page, search and sites, as a website or an app."><meta property="og:url" content="https://zord-browser.github.io/"><meta property="og:image" content="https://zord-browser.github.io/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="icon-512.png"><link rel="apple-touch-icon" href="icon-180.png">
-<link rel="search" type="application/opensearchdescription+xml" title="Zord Engine" href="opensearch.xml">
+<link rel="search" type="application/opensearchdescription+xml" title="Zord Web — Google" href="opensearch.xml">
 <link rel="stylesheet" href="base.css"><link rel="stylesheet" href="newtab.css"><link rel="stylesheet" href="web.css"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="gx.css">
 <script src="themes.js"></script><script src="engine.js"></script><script src="web.js"></script>
 <body class="newtab"><canvas id="wall" aria-hidden="true"></canvas>
@@ -48,7 +48,7 @@
           <header class="brand">
             <img src="https://zord-browser.github.io/icon-192.png" alt="شعار Zord Web" width="64" height="64" />
             <div>
-              <h1>Zord Web — صفحة بداية حيّة وبحث متعدد المصادر</h1>
+              <h1>Zord Web — صفحة بداية حيّة وبحث Google</h1>
               <p class="tag">صفحة بداية متحركة، وبحث يسأل أماكن كثيرة معًا، ومواقعك في مكان واحد — كموقع أو كتطبيق أندرويد.</p>
               <p class="en">A moving start page, search that asks many places at once, and your own sites — as a website or an Android app.</p>
             </div>
@@ -62,7 +62,7 @@
 
           <p class="lead">
             <strong>Zord Web</strong> يجمع ثلاثة أشياء: صفحة بداية متحركة (خلفيات وألوان وساعة وتحية واسمك)،
-            و<strong>Zord Engine</strong> للبحث الذي يسأل Bing وBrave وWikipedia وStack Overflow وHacker News
+            و<strong>بحث Google</strong> للبحث الذي بمحرك واحد فقط: Google
             ومصادر أخرى ويدمج النتائج في صفحة واحدة، ومواقعك المفضّلة كأيقونات على الصفحة. الموقع نفسه لا يحجب
             إعلانات المواقع التي تفتحها (لأنها تُفتح في متصفحك الحالي)، أما <strong>تطبيق أندرويد</strong> فهو متصفح
             كامل يحجب الإعلانات والمتعقّبين ويمسح أثرك بلمسة. الواجهة بالعربية والإنجليزية.
@@ -72,7 +72,7 @@
             <h2>الصفحات والأقسام</h2>
             <ul>
               <li><strong>صفحة البداية</strong> <em>— بحث أو عنوان، أيقونات مواقعك (Dial)، خلفية متحركة، ساعة وتحية، وموسيقى اختيارية.</em><a class="u" href="https://zord-browser.github.io/">https://zord-browser.github.io/</a></li>
-              <li><strong>Zord Engine (البحث)</strong> <em>— بحث في عدة مصادر معًا ودمج الإجابات، مع أنواع النتائج (ويب، أخبار، نقاشات، فيديو).</em><a class="u" href="https://zord-browser.github.io/search.html">https://zord-browser.github.io/search.html</a></li>
+              <li><strong>بحث Google (البحث)</strong> <em>— بحث في Google معًا ودمج الإجابات، مع أنواع النتائج (ويب وصور).</em><a class="u" href="https://zord-browser.github.io/search.html">https://zord-browser.github.io/search.html</a></li>
               <li><strong>صفحة التطبيق</strong> <em>— تنزيل متصفح أندرويد، الإصدار وبصمة SHA-256 وخطوات التثبيت، وما يخرج من هاتفك وما لا يفعله التطبيق.</em><a class="u" href="https://zord-browser.github.io/app/">https://zord-browser.github.io/app/</a></li>
               <li><strong>ملف البحث للمتصفح</strong> <em>— OpenSearch لإضافة Zord كمحرك بحث في متصفحك.</em><a class="u" href="https://zord-browser.github.io/opensearch.xml">https://zord-browser.github.io/opensearch.xml</a></li>
               <li><strong>المتصفحات المشهورة</strong> <em>— دليل عشرة متصفحات: محرّكها، حمايتها، وأين يقف Zord Web بينها.</em><a class="u" href="https://zord-browser.github.io/browsers.html">https://zord-browser.github.io/browsers.html</a></li>
@@ -85,8 +85,8 @@
             <ul class="cols">
               <li><strong>صفحة بداية متحركة</strong><br />شريط Z أو نجوم أو أمواج أو فقاعات أو صورتك، مع التحكّم في السرعة وإيقاف الحركة.</li>
               <li><strong>تخصيص كامل</strong><br />ستة مظاهر (Zord وNightshade وOrchid وPlum وLavender وIndigo) أو لونك الخاص، نسخة داكنة، وأشكال زوايا.</li>
-              <li><strong>بحث متعدد المصادر</strong><br />Zord Engine يسأل Bing وBrave وSearXNG وMarginalia وWikipedia وStack Overflow وHacker News وأخبار Bing ويدمج النتائج محليًا.</li>
-              <li><strong>محركات واختصارات</strong><br />Zord Engine أو Google أو DuckDuckGo أو Brave أو Bing، مع أوامر مثل !g و!w و!yt و!gh و!npm و!imdb.</li>
+              <li><strong>بحث Google</strong><br />محرك واحد فقط: Google. تُقرأ النتائج من Custom Search API بمفتاح في الإعدادات وتُعرض داخل Zord، وبلا مفتاح تنتقل الصفحة إلى Google مباشرة. لا يُسأل أي محرك آخر. ويدمج النتائج محليًا.</li>
+              <li><strong>محركات واختصارات</strong><br />Google وحده، مع أوامر مثل !g و!yt و!yt و!gh و!npm و!imdb.</li>
               <li><strong>عنوان أم بحث</strong><br />يفرّق بين العنوان والبحث، ويحوّل ما تكتبه إلى رابط عند الحاجة، مع آلة حاسبة في الشريط.</li>
               <li><strong>مواقعك (Dial)</strong><br />أضف مواقعك وعدّلها واحذفها، مع أيقونات وحروف بديلة.</li>
               <li><strong>موسيقى هادئة</strong><br />ثلاثة مسارات (Drift وPulse وRain) بمستوى صوت، تتوقّف تلقائيًا عند تشغيل فيديو أو مغادرة الصفحة.</li>
@@ -108,7 +108,7 @@
             <p>
               كل ما تختاره في الموقع يبقى في متصفحك. الصفحات التي تفتحها تصل إلى مواقعها كأي متصفح، وما تكتبه في شريط
               العنوان قد يصل إلى Google لعرض الاقتراحات (ويمكن إيقافه، والتبويبات الخاصة لا ترسله)، وكلمات بحثك في
-              Zord Engine تصل إلى المصادر الظاهرة أسفل النتائج دون ملفات ارتباط. صفحة التطبيق تشرح ما يخرج من هاتفك
+              بحث Google تصل إلى المصادر الظاهرة أسفل النتائج دون ملفات ارتباط. صفحة التطبيق تشرح ما يخرج من هاتفك
               وما لا يفعله التطبيق بصراحة.
             </p>
 

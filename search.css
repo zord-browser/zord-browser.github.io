@@ -31,3 +31,10 @@ dialog{border:0;border-radius:0 22px;corner-shape:bevel;padding:24px 26px;backgr
 @media(pointer:coarse){.btn,.acts .btn,.else .btn{min-height:44px;display:inline-flex;align-items:center}dialog .field{min-height:46px}#kinds a{min-height:44px}}
 #card h2,#card p,#card small{unicode-bidi:plaintext}#card small{display:block}
 .better{display:inline-flex;align-items:center;text-decoration:none;padding:10px 18px}.ans+.better{margin-top:12px}
+
+/* ---- 2.5: results read like a page, not a list of links. ---- */
+#list .r{border-radius:14px;transition:background .16s}
+#list .r:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+#list .r h2{letter-spacing:-.01em}
+#list .r a:hover h2{color:var(--accent)}
+.ans{border-radius:16px}

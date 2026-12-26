@@ -44,3 +44,16 @@ body.photo{background-size:cover;background-position:center;background-attachmen
 @keyframes orbit{from{opacity:0;transform:rotate(-140deg) scale(.9)}to{opacity:1;transform:rotate(0) scale(1)}}
 @keyframes orbit-out{to{opacity:0;transform:rotate(0) scale(1.06)}}
 @keyframes intro-out{to{opacity:0;visibility:hidden}}
+
+/* ---- 2.5: the start page gains depth, and the sites room to breathe. ---- */
+#z::before{content:"";position:absolute;inset-inline:8%;top:-10vh;height:38vh;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 70%);filter:blur(28px)}
+#s{box-shadow:0 26px 64px -44px #000,inset 0 0 0 1px color-mix(in srgb,var(--ink) 8%,transparent)}
+#s:focus-within{box-shadow:0 28px 74px -40px color-mix(in srgb,var(--accent) 65%,transparent),inset 0 -3px 0 var(--accent),inset 0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent)}
+#s img{filter:drop-shadow(0 8px 18px color-mix(in srgb,var(--accent) 45%,transparent))}
+#dial{gap:2px;padding:clamp(6px,1.6vh,16px) 12px;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--frameInk) 7%,transparent)}
+.d{border-radius:14px;transition:transform .16s var(--spring,ease),background .16s}
+.d:hover{transform:translateY(-3px)}
+.d img{border-radius:14px;box-shadow:0 12px 24px -16px #000}
+.d span:last-child{font-weight:600;letter-spacing:.01em}
+#hello b{letter-spacing:-.02em}
